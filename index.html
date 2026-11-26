@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جدول شيفتاتي</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#0e5f55">
+<meta name="description" content="جدول مواعيد الشغل في أكتر من مستشفى: نهار وليل و24 ساعة، مع إحصائيات الشهر.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="جدولي">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<style>
+/* Layout: a duty-roster app — one column, month grid as the centrepiece, bottom tab bar like a native app. */
+:root {
+  --bg: #eef2f1;
+  --surface: #ffffff;
+  --surface-2: #f6f8f7;
+  --ink: #15201e;
+  --muted: #5b6a66;
+  --line: #d8e0de;
+  --accent: #0e5f55;
+  --accent-ink: #ffffff;
+  --warn: #a8540a;
+  --warn-bg: #fdf1e3;
+  --danger: #b42318;
+  --danger-bg: #fdecea;
+  --ok: #17703c;
+  --mix: #000000;
+  --mix-amt: 18%;
+  --tint-amt: 16%;
+  --shadow: 0 1px 2px rgb(16 32 30 / 6%), 0 6px 20px rgb(16 32 30 / 6%);
+  --font-display: "Readex Pro", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  --r: 14px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1413; --surface: #151f1d; --surface-2: #1b2725; --ink: #e6efed; --muted: #95a6a2;
+    --line: #2a3936; --accent: #4fc2ad; --accent-ink: #062621; --warn: #f0a55a; --warn-bg: #33240f;
+    --danger: #ff8a7f; --danger-bg: #3a1a17; --ok: #6fd69a; --mix: #ffffff; --mix-amt: 45%; --tint-amt: 24%;
+    --shadow: 0 1px 2px rgb(0 0 0 / 40%);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1413; --surface: #151f1d; --surface-2: #1b2725; --ink: #e6efed; --muted: #95a6a2;
+  --line: #2a3936; --accent: #4fc2ad; --accent-ink: #062621; --warn: #f0a55a; --warn-bg: #33240f;
+  --danger: #ff8a7f; --danger-bg: #3a1a17; --ok: #6fd69a; --mix: #ffffff; --mix-amt: 45%; --tint-amt: 24%;
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  -webkit-tap-highlight-color: transparent;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.25; margin: 0; text-wrap: balance; }
+.num { font-variant-numeric: tabular-nums; }
+
+.wrap {
+  max-width: 760px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 18px calc(96px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; gap: 16px;
+}
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
+.brand h1 { font-size: 1.25rem; }
+.brand small { display: block; color: var(--muted); font-size: .78rem; font-family: var(--font-body); font-weight: 400; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; box-shadow: var(--shadow); min-width: 0; }
+.card h2 { font-size: 1.05rem; }
+.section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.section-title .hint { color: var(--muted); font-size: .82rem; }
+.muted { color: var(--muted); }
+
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 8px 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; }
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 40%, var(--line)); }
+.btn.ghost { border-color: transparent; background: transparent; }
+.btn.small { min-height: 32px; padding: 4px 10px; font-size: .85rem; }
+.icon-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; padding: 0; }
+.icon-btn svg { width: 20px; height: 20px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* hospital colour helpers: set --hc on an element */
+.hc-tint { background: color-mix(in srgb, var(--hc) var(--tint-amt), var(--surface)); color: color-mix(in srgb, var(--hc), var(--mix) var(--mix-amt)); }
+.hc-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--hc); flex: none; }
+.hc-text { color: color-mix(in srgb, var(--hc), var(--mix) var(--mix-amt)); }
+
+/* banner */
+.banner { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--warn-bg); color: var(--warn); border-radius: var(--r); padding: 12px 14px; font-weight: 500; }
+
+/* today */
+.today { display: grid; gap: 12px; }
+.today-date { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; }
+.today-sub { color: var(--muted); }
+.duty { display: flex; align-items: center; gap: 12px; border-radius: 12px; padding: 12px 14px; }
+.duty .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--hc) 28%, transparent); flex: none; }
+.duty .what { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
+.duty .when { font-size: .88rem; opacity: .9; }
+.duty.rest { background: var(--surface-2); color: var(--muted); }
+.duty.offday { background: var(--surface-2); color: var(--ink); border: 1px dashed var(--line); }
+.label { font-size: .78rem; letter-spacing: .02em; color: var(--muted); font-weight: 600; }
+.upnext { display: grid; gap: 6px; }
+.up-row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.up-row:last-child { border-bottom: 0; }
+.up-row .d { font-weight: 600; }
+.up-row .d small { display: block; color: var(--muted); font-weight: 400; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 10px; font-size: .85rem; font-weight: 600; }
+
+/* stat tiles */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.tile { background: var(--surface-2); border-radius: 12px; padding: 10px; text-align: center; }
+.tile b { display: block; font-family: var(--font-display); font-size: 1.45rem; line-height: 1.2; }
+.tile span { font-size: .78rem; color: var(--muted); }
+@media (max-width: 420px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* month header */
+.monthbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.monthbar h2 { font-size: 1.3rem; text-align: center; flex: 1; }
+.monthbar h2 small { display: block; font-family: var(--font-body); font-size: .8rem; font-weight: 400; color: var(--muted); }
+
+/* paint toolbar */
+.paint { display: grid; gap: 10px; }
+.paint-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.switch { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; user-select: none; }
+.switch input { appearance: none; width: 44px; height: 26px; border-radius: 999px; background: var(--line); position: relative; transition: background .15s; margin: 0; cursor: pointer; }
+.switch input::after { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 2px rgb(0 0 0 / 30%); transition: inset-inline-start .15s; }
+.switch input:checked { background: var(--accent); }
+.switch input:checked::after { inset-inline-start: 21px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 12px; font-weight: 600; font-size: .88rem; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.chip.h[aria-pressed="true"] { border-color: var(--hc); background: color-mix(in srgb, var(--hc) var(--tint-amt), var(--surface)); }
+
+/* calendar */
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal .wd { text-align: center; font-size: .74rem; color: var(--muted); font-weight: 600; padding-bottom: 2px; }
+.cell { min-height: 74px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); padding: 4px; display: flex; flex-direction: column; gap: 3px; text-align: start; min-width: 0; position: relative; }
+.cell.empty { border: 0; background: transparent; pointer-events: none; }
+.cell .dn { font-size: .8rem; font-weight: 600; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+.cell.fri .dn { color: color-mix(in srgb, var(--danger) 70%, var(--muted)); }
+.cell.today { border: 2px solid var(--accent); padding: 3px; }
+.cell.today .dn { color: var(--accent); }
+.cell.off { background: repeating-linear-gradient(135deg, var(--surface-2) 0 6px, var(--surface) 6px 12px); }
+.cell.off .offtag { font-size: .7rem; color: var(--muted); font-weight: 600; text-align: center; }
+.cell .note-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--warn); }
+.cell.flag::after { content: ""; position: absolute; top: 4px; inset-inline-start: 4px; width: 7px; height: 7px; border-radius: 50%; background: var(--danger); }
+.ent { display: flex; align-items: center; justify-content: center; gap: 2px; border-radius: 6px; font-size: .72rem; font-weight: 700; padding: 2px 2px; line-height: 1.2; white-space: nowrap; overflow: hidden; }
+.ent svg { width: 12px; height: 12px; flex: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .84rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend svg { width: 14px; height: 14px; }
+@media (min-width: 560px) { .cell { min-height: 92px; padding: 6px; } .ent { font-size: .78rem; justify-content: flex-start; padding: 3px 5px; } .ent .hn { display: inline; } }
+.ent .hn { display: none; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+
+/* stats */
+.hosp-card { --hc: #0f766e; display: grid; gap: 12px; }
+.hosp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hosp-head h3 { font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+.big { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; line-height: 1; }
+.big small { font-size: .9rem; font-weight: 500; color: var(--muted); font-family: var(--font-body); }
+.shift-rows { display: grid; gap: 8px; }
+.shift-row { display: grid; grid-template-columns: 30px 72px 1fr; gap: 10px; align-items: start; padding: 10px; border-radius: 10px; background: var(--surface-2); }
+.shift-row .ico { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; }
+.shift-row .nm { font-weight: 600; }
+.shift-row .nm b { display: block; font-family: var(--font-display); font-size: 1.15rem; }
+.daychips { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.daychip { min-width: 30px; text-align: center; border-radius: 7px; padding: 2px 6px; font-size: .82rem; font-weight: 600; background: var(--surface); border: 1px solid var(--line); }
+.meta-line { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: .88rem; }
+.meta-line b { color: var(--ink); }
+.list { display: grid; gap: 8px; }
+.list-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); }
+.list-item .d { font-weight: 700; min-width: 70px; }
+.list-item.warn { background: var(--warn-bg); color: var(--warn); }
+.list-item.bad { background: var(--danger-bg); color: var(--danger); }
+.bar { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; display: flex; }
+.bar i { display: block; height: 100%; background: var(--hc); }
+
+/* settings */
+.field { display: grid; gap: 4px; }
+.field label { font-size: .82rem; color: var(--muted); font-weight: 600; }
+.input { width: 100%; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 8px 10px; min-height: 40px; }
+textarea.input { min-height: 80px; resize: vertical; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 460px) { .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.swatch { width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line); background: var(--hc); padding: 0; }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
+.subhead { font-family: var(--font-display); font-weight: 600; font-size: .95rem; margin-top: 4px; }
+.timebox { display: grid; gap: 6px; padding: 10px; border-radius: 10px; background: var(--surface-2); }
+.timebox .t { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: .9rem; }
+.timebox .t svg { width: 16px; height: 16px; }
+.timebox input { min-height: 36px; padding: 4px 6px; min-width: 0; width: 100%; }
+.times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .times { grid-template-columns: minmax(0, 1fr); } }
+
+/* bottom nav */
+.tabs { position: fixed; inset: auto 0 0 0; z-index: 20; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+  padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); }
+.tabs-inner { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.tab { border: 0; background: transparent; border-radius: 10px; padding: 6px 2px; display: grid; justify-items: center; gap: 2px; color: var(--muted); font-size: .76rem; font-weight: 600; text-decoration: none; }
+.tab svg { width: 22px; height: 22px; }
+.tab[aria-current="page"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+
+/* sheet / modal */
+.overlay { position: fixed; inset: 0; z-index: 40; background: rgb(0 0 0 / 40%); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--surface); width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; border-radius: 18px 18px 0 0;
+  padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 14px; }
+@media (min-width: 600px) { .overlay { align-items: center; } .sheet { border-radius: 18px; } }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sheet-head h2 { font-size: 1.2rem; }
+.entry-line { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; }
+.entry-line .grow { flex: 1; min-width: 0; }
+.entry-line .grow b { display: block; }
+.entry-line .grow small { opacity: .85; }
+.addbox { display: grid; gap: 10px; padding: 12px; border-radius: 12px; border: 1px dashed var(--line); }
+
+.toast { position: fixed; z-index: 60; inset-inline: 0; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center; pointer-events: none; padding-inline: 16px; }
+.toast div { background: var(--ink); color: var(--bg); border-radius: 12px; padding: 10px 16px; font-weight: 600; box-shadow: var(--shadow); max-width: 100%; }
+.empty-state { text-align: center; padding: 18px 8px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav class="tabs" aria-label="التنقل">
+  <div class="tabs-inner" id="tabs"></div>
+</nav>
+<div id="layer"></div>
+<script>
+(() => {
+"use strict";
+
+/* ---------- constants ---------- */
+const KEY = "gadwal.v1";
+const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const WEEKDAYS = ["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const WD_SHORT = ["أحد","إثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
+const COLORS = { teal:"#0f766e", indigo:"#4f46e5", rose:"#c0265e", amber:"#b45309", blue:"#1d63d8", green:"#2f7d32", violet:"#7c3aed", slate:"#475569" };
+const SHIFT_KEYS = ["day","night","full"];
+const SHIFT_NAME = { day:"نهار", night:"ليل", full:"24 ساعة" };
+const SHIFT_SHORT = { day:"نهار", night:"ليل", full:"24" };
+const ICONS = {
+  day:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
+  night:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z"/></svg>',
+  full:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7v5l3.4 2"/></svg>',
+  off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5 18v-5a7 7 0 0 1 14 0v5M12 6V3"/></svg>',
+  erase:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+  today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5V20h-5v-5h-6v5H4z"/></svg>',
+  month:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  stats:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>',
+  settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  prev:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+  next:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>',
+  close:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  brand:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M12 12.5v5M9.5 15h5"/></svg>'
+};
+
+/* ---------- storage ---------- */
+function defaultTimes() { return { day:{start:"08:00",end:"20:00"}, night:{start:"20:00",end:"08:00"}, full:{start:"08:00"} }; }
+function defaultState() {
+  return {
+    v: 1,
+    hospitals: [
+      { id:"h1", name:"المستشفى الأولى", color:"teal", times: defaultTimes(), rates:{day:0,night:0,full:0} },
+      { id:"h2", name:"المستشفى التانية", color:"indigo", times: defaultTimes(), rates:{day:0,night:0,full:0} }
+    ],
+    entries: {}, off: {}, notes: {},
+    digits: "arab", currency: "جنيه", sample: false
+  };
+}
+let S;
+function load() {
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) {}
+  if (raw) { try { S = normalize(JSON.parse(raw)); return; } catch (e) {} }
+  S = defaultState();
+  seedSample();
+}
+function normalize(o) {
+  const d = defaultState();
+  const s = Object.assign(d, o || {});
+  if (!Array.isArray(s.hospitals) || !s.hospitals.length) s.hospitals = defaultState().hospitals;
+  s.hospitals.forEach(h => {
+    h.times = Object.assign(defaultTimes(), h.times || {});
+    h.rates = Object.assign({day:0,night:0,full:0}, h.rates || {});
+    if (!COLORS[h.color]) h.color = "teal";
+  });
+  s.entries = s.entries || {}; s.off = s.off || {}; s.notes = s.notes || {};
+  return s;
+}
+let saveOk = true;
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); saveOk = true; } catch (e) { saveOk = false; }
+}
+
+/* ---------- dates ---------- */
+const pad = n => String(n).padStart(2, "0");
+const keyOf = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+const keyOfDate = dt => keyOf(dt.getFullYear(), dt.getMonth(), dt.getDate());
+const parseKey = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+const daysInMonth = (y, m) => new Date(y, m + 1, 0).getDate();
+const addDays = (dt, n) => new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n);
+const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+
+/* ---------- formatting ---------- */
+function nf() { return new Intl.NumberFormat(S.digits === "arab" ? "ar-EG" : "en-US", { maximumFractionDigits: 1, useGrouping: false }); }
+const N = n => nf().format(n);
+function fmtTime(hm) {
+  let [h, m] = hm.split(":").map(Number);
+  const suf = h < 12 ? "ص" : "م";
+  let hh = h % 12; if (hh === 0) hh = 12;
+  return `${N(hh)}${m ? ":" + (S.digits === "arab" ? N(m).padStart(2, "٠") : pad(m)) : ""} ${suf}`;
+}
+const fmtDayLong = dt => `${WEEKDAYS[dt.getDay()]} ${N(dt.getDate())} ${MONTHS[dt.getMonth()]}`;
+const fmtDayShort = dt => `${N(dt.getDate())} ${MONTHS[dt.getMonth()]}`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const hosp = id => S.hospitals.find(h => h.id === id);
+const hcStyle = h => `--hc:${COLORS[h ? h.color : "slate"]}`;
+
+/* ---------- shift maths ---------- */
+function minutes(hm) { const [h, m] = hm.split(":").map(Number); return h * 60 + m; }
+function shiftSpan(h, s) {
+  const t = h.times[s];
+  const st = minutes(t.start);
+  if (s === "full") return { st, dur: 24 * 60 };
+  let en = minutes(t.end); if (en <= st) en += 24 * 60;
+  return { st, dur: en - st };
+}
+function shiftTimesLabel(h, s) {
+  const t = h.times[s];
+  if (s === "full") return `من ${fmtTime(t.start)} لـ ${fmtTime(t.start)} تاني يوم`;
+  return `من ${fmtTime(t.start)} لـ ${fmtTime(t.end)}`;
+}
+function interval(dateKey, e) {
+  const h = hosp(e.h); if (!h) return null;
+  const { st, dur } = shiftSpan(h, e.s);
+  const base = parseKey(dateKey);
+  const start = new Date(base.getFullYear(), base.getMonth(), base.getDate(), 0, st);
+  const end = new Date(start.getTime() + dur * 60000);
+  return { key: dateKey, e, h, start, end, hours: dur / 60 };
+}
+const entriesOf = k => (S.entries[k] || []).filter(e => hosp(e.h));
+function intervalsBetween(fromDt, toDt) {
+  const out = [];
+  for (let d = new Date(fromDt); d <= toDt; d = addDays(d, 1)) {
+    const k = keyOfDate(d);
+    entriesOf(k).forEach(e => { const iv = interval(k, e); if (iv) out.push(iv); });
+  }
+  out.sort((a, b) => a.start - b.start || a.end - b.end);
+  return out;
+}
+/* back-to-back, overlaps, short rest and long continuous blocks */
+function analyse(fromDt, toDt) {
+  const ivs = intervalsBetween(addDays(fromDt, -2), addDays(toDt, 2));
+  const inRange = iv => iv.start >= fromDt && iv.start < addDays(toDt, 1);
+  const chained = [], overlaps = [], shortRest = [], longBlocks = [];
+  for (let i = 1; i < ivs.length; i++) {
+    const a = ivs[i - 1], b = ivs[i];
+    const gap = (b.start - a.end) / 3600000;
+    if (!(inRange(a) || inRange(b))) continue;
+    if (gap < 0) overlaps.push({ a, b });
+    else if (gap === 0) chained.push({ a, b });
+    else if (gap < 8) shortRest.push({ a, b, gap });
+  }
+  let block = [];
+  const flush = () => {
+    if (block.length > 1) {
+      const hrs = (block[block.length - 1].end - block[0].start) / 3600000;
+      if (hrs > 24 && block.some(inRange)) longBlocks.push({ items: block.slice(), hours: hrs });
+    }
+  };
+  ivs.forEach(iv => {
+    if (block.length && iv.start <= block[block.length - 1].end) block.push(iv);
+    else { flush(); block = [iv]; }
+  });
+  flush();
+  return { chained, overlaps, shortRest, longBlocks };
+}
+function dayFlags(k) {
+  const d = parseKey(k);
+  const r = analyse(d, d);
+  const hit = list => list.some(p => p.a.key === k || p.b.key === k);
+  return { overlap: hit(r.overlaps), chained: hit(r.chained), shortRest: hit(r.shortRest) };
+}
+
+/* ---------- month stats ---------- */
+function monthStats(y, m) {
+  const dim = daysInMonth(y, m);
+  const per = {};
+  S.hospitals.forEach(h => per[h.id] = { h, days: new Set(), day: [], night: [], full: [], hours: 0, pay: 0 });
+  const workDays = new Set(), both = [], offDays = [];
+  let hours = 0;
+  for (let d = 1; d <= dim; d++) {
+    const k = keyOf(y, m, d);
+    const es = entriesOf(k);
+    if (S.off[k]) offDays.push(d);
+    if (es.length) workDays.add(d);
+    const hs = new Set();
+    es.forEach(e => {
+      const p = per[e.h]; if (!p) return;
+      const iv = interval(k, e);
+      p.days.add(d); p[e.s].push(d); p.hours += iv.hours; hours += iv.hours;
+      p.pay += Number(p.h.rates[e.s]) || 0;
+      hs.add(e.h);
+    });
+    if (hs.size > 1) both.push({ d, k, es });
+  }
+  const an = analyse(new Date(y, m, 1), new Date(y, m, dim));
+  const pay = Object.values(per).reduce((a, p) => a + p.pay, 0);
+  return { dim, per, workDays, both, offDays, hours, pay, free: dim - workDays.size - offDays.filter(d => !workDays.has(d)).length, an };
+}
+
+/* ---------- sample data ---------- */
+function seedSample() {
+  const t = today(); const y = t.getFullYear(), m = t.getMonth();
+  const plan = { 1:[["h1","day"]], 2:[["h2","night"]], 4:[["h1","full"]], 6:[["h1","day"],["h2","night"]], 8:[["h2","day"]], 9:[["h1","night"]], 10:[["h2","day"]],
+    12:[["h1","day"]], 13:[["h2","night"]], 15:[["h1","full"]], 17:[["h2","day"]], 18:[["h1","night"]], 20:[["h1","day"],["h2","night"]],
+    22:[["h2","full"]], 24:[["h1","day"]], 25:[["h2","night"]], 27:[["h1","night"]], 28:[["h2","day"]] };
+  const dim = daysInMonth(y, m);
+  Object.entries(plan).forEach(([d, list]) => { if (+d <= dim) S.entries[keyOf(y, m, +d)] = list.map(([h, s]) => ({ h, s })); });
+  [5, 19].forEach(d => { if (d <= dim) S.off[keyOf(y, m, d)] = true; });
+  S.notes[keyOf(y, m, Math.min(6, dim))] = "بدّلت النهار مع زميلة";
+  S.sample = true;
+}
+
+/* ---------- UI state ---------- */
+const UI = { view: "today", y: today().getFullYear(), m: today().getMonth(), paint: { on: false, tool: "day", h: "h1" } };
+const $ = sel => document.querySelector(sel);
+const app = $("#app");
+
+function shiftIcon(s, size) { return `<span style="display:inline-grid;width:${size || 14}px;height:${size || 14}px">${ICONS[s]}</span>`; }
+
+/* ---------- views ---------- */
+function topbar(sub) {
+  return `<header class="topbar">
+    <div class="brand"><div class="brand-mark">${ICONS.brand}</div><div><h1>جدول شيفتاتي</h1><small>${esc(sub)}</small></div></div>
+  </header>${S.sample ? `<div class="banner"><span>دي بيانات مثال علشان تشوف شكل التطبيق. امسحها وابدأ جدولك.</span><button class="btn small" data-act="clear-sample">امسح المثال وابدأ</button></div>` : ""}${!saveOk ? `<div class="banner">المتصفح مش بيحفظ البيانات هنا (ممكن تكون في وضع التصفح الخفي). اعمل نسخة احتياطية من الإعدادات قبل ما تقفل.</div>` : ""}`;
+}
+
+function dutyBlock(k) {
+  const es = entriesOf(k);
+  if (S.off[k] && !es.length) return `<div class="duty offday"><div class="ico" style="--hc:#888">${shiftIcon("off", 22)}</div><div><div class="what">إجازة</div><div class="when">مفيش شغل النهارده</div></div></div>`;
+  if (!es.length) return `<div class="duty rest"><div><div class="what">راحة</div><div class="when">مفيش شيفتات متسجلة لليوم ده</div></div></div>`;
+  return es.map(e => { const h = hosp(e.h); return `<div class="duty hc-tint" style="${hcStyle(h)}"><div class="ico">${shiftIcon(e.s, 22)}</div><div><div class="what">${SHIFT_NAME[e.s]} في ${esc(h.name)}</div><div class="when">${shiftTimesLabel(h, e.s)}</div></div></div>`; }).join("");
+}
+
+function currentOrNext() {
+  const now = new Date();
+  const ivs = intervalsBetween(addDays(today(), -1), addDays(today(), 60));
+  const cur = ivs.find(iv => iv.start <= now && iv.end > now);
+  const nxt = ivs.find(iv => iv.start > now);
+  return { cur, nxt };
+}
+function relDays(dt) {
+  const diff = Math.round((dt - today()) / 86400000);
+  if (diff === 0) return "النهارده"; if (diff === 1) return "بكرة"; if (diff === 2) return "بعد بكرة";
+  return `بعد ${N(diff)} أيام`;
+}
+
+function viewToday() {
+  const t = today(), k = keyOfDate(t), tk = keyOfDate(addDays(t, 1));
+  const { cur, nxt } = currentOrNext();
+  let status = "";
+  if (cur) status = `<div class="pill hc-tint" style="${hcStyle(cur.h)}">${shiftIcon(cur.e.s)} إنت دلوقتي في شيفت ${SHIFT_NAME[cur.e.s]}، بيخلص ${fmtTime(pad(cur.end.getHours()) + ":" + pad(cur.end.getMinutes()))}</div>`;
+  else if (nxt) { const sd = new Date(nxt.start.getFullYear(), nxt.start.getMonth(), nxt.start.getDate()); status = `<div class="pill hc-tint" style="${hcStyle(nxt.h)}">${shiftIcon(nxt.e.s)} الشيفت الجاي: ${SHIFT_NAME[nxt.e.s]} في ${esc(nxt.h.name)} ${relDays(sd)}</div>`; }
+  const note = S.notes[k] ? `<div class="list-item warn"><b>ملاحظة:</b> ${esc(S.notes[k])}</div>` : "";
+  const flags = dayFlags(k);
+  const fl = flags.overlap ? `<div class="list-item bad">في شيفتين متداخلين في نفس الوقت النهارده. راجع اليوم ده.</div>` : flags.chained ? `<div class="list-item warn">النهارده شغلك مطبق (شيفت ورا شيفت من غير راحة).</div>` : "";
+
+  let rows = "";
+  for (let i = 1; i <= 7; i++) {
+    const d = addDays(t, i), dk = keyOfDate(d), es = entriesOf(dk);
+    const pills = es.length ? es.map(e => { const h = hosp(e.h); return `<span class="pill hc-tint" style="${hcStyle(h)}">${shiftIcon(e.s)} ${SHIFT_SHORT[e.s]} · ${esc(h.name)}</span>`; }).join("")
+      : S.off[dk] ? `<span class="pill" style="background:var(--surface-2)">${shiftIcon("off")} إجازة</span>` : `<span class="muted">راحة</span>`;
+    rows += `<button class="up-row" data-act="open-day" data-k="${dk}" style="all:unset;display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer"><span class="d">${i === 1 ? "بكرة" : WEEKDAYS[d.getDay()]}<small>${fmtDayShort(d)}</small></span><span class="pills">${pills}</span></button>`;
+  }
+  const st = monthStats(t.getFullYear(), t.getMonth());
+  const ms = S.hospitals.map(h => `<span class="pill hc-tint" style="${hcStyle(h)}"><span class="hc-dot"></span>${esc(h.name)}: ${N(st.per[h.id].days.size)} يوم</span>`).join("");
+
+  app.innerHTML = topbar(`شهر ${MONTHS[t.getMonth()]} ${N(t.getFullYear())}`) + `
+  <section class="card today">
+    <div><div class="label">النهارده</div><div class="today-date">${fmtDayLong(t)}</div><div class="today-sub">${N(t.getFullYear())}</div></div>
+    ${dutyBlock(k)}
+    ${status}${fl}${note}
+    <div class="row"><button class="btn small" data-act="open-day" data-k="${k}">عدّل النهارده</button></div>
+  </section>
+  <section class="card">
+    <div class="section-title"><h2>بكرة</h2><span class="hint">${fmtDayLong(addDays(t, 1))}</span></div>
+    <div style="display:grid;gap:8px">${dutyBlock(tk)}</div>
+  </section>
+  <section class="card">
+    <div class="section-title"><h2>الأسبوع الجاي</h2><span class="hint">دوس على أي يوم تعدّله</span></div>
+    <div class="upnext">${rows}</div>
+  </section>
+  <section class="card">
+    <div class="section-title"><h2>الشهر ده باختصار</h2><button class="btn small ghost" data-nav="stats">التفاصيل</button></div>
+    <div class="tiles">
+      <div class="tile"><b class="num">${N(st.workDays.size)}</b><span>يوم شغل</span></div>
+      <div class="tile"><b class="num">${N(st.hours)}</b><span>ساعة</span></div>
+      <div class="tile"><b class="num">${N(st.both.length)}</b><span>يوم في المستشفيين</span></div>
+      <div class="tile"><b class="num">${N(st.offDays.length)}</b><span>إجازة</span></div>
+    </div>
+    <div class="pills" style="margin-top:10px">${ms}</div>
+  </section>`;
+}
+
+function monthBar() {
+  return `<div class="monthbar">
+    <button class="icon-btn" data-act="prev-month" aria-label="الشهر اللي فات">${ICONS.prev}</button>
+    <h2>${MONTHS[UI.m]} ${N(UI.y)}<small>${N(daysInMonth(UI.y, UI.m))} يوم</small></h2>
+    <button class="icon-btn" data-act="next-month" aria-label="الشهر الجاي">${ICONS.next}</button>
+  </div>`;
+}
+
+function viewMonth() {
+  const y = UI.y, m = UI.m, dim = daysInMonth(y, m);
+  const first = new Date(y, m, 1);
+  const lead = (first.getDay() + 1) % 7; // week starts Saturday
+  const order = [6, 0, 1, 2, 3, 4, 5];
+  let cells = order.map(i => `<div class="wd">${WD_SHORT[i]}</div>`).join("");
+  for (let i = 0; i < lead; i++) cells += `<div class="cell empty"></div>`;
+  const tk = keyOfDate(today());
+  const an = analyse(new Date(y, m, 1), new Date(y, m, dim));
+  const flagged = new Set();
+  an.overlaps.forEach(p => { flagged.add(p.a.key); flagged.add(p.b.key); });
+  for (let d = 1; d <= dim; d++) {
+    const k = keyOf(y, m, d), dt = new Date(y, m, d), es = entriesOf(k);
+    const cls = ["cell"]; if (k === tk) cls.push("today"); if (dt.getDay() === 5) cls.push("fri"); if (S.off[k] && !es.length) cls.push("off"); if (flagged.has(k)) cls.push("flag");
+    const ents = es.map(e => { const h = hosp(e.h); return `<span class="ent hc-tint" style="${hcStyle(h)}" title="${SHIFT_NAME[e.s]} · ${esc(h.name)}">${ICONS[e.s]}<span>${SHIFT_SHORT[e.s]}</span><span class="hn">· ${esc(h.name)}</span></span>`; }).join("");
+    cells += `<button class="${cls.join(" ")}" data-act="tap-day" data-k="${k}" aria-label="${fmtDayLong(dt)}"><span class="dn"><span class="num">${N(d)}</span>${S.notes[k] ? '<span class="note-dot"></span>' : ""}</span>${ents}${S.off[k] && !es.length ? '<span class="offtag">إجازة</span>' : ""}</button>`;
+  }
+  const P = UI.paint;
+  const hChips = S.hospitals.map(h => `<button class="chip h" style="${hcStyle(h)}" aria-pressed="${P.h === h.id}" data-act="paint-h" data-h="${h.id}"><span class="hc-dot"></span>${esc(h.name)}</button>`).join("");
+  const tChips = SHIFT_KEYS.map(s => `<button class="chip" aria-pressed="${P.tool === s}" data-act="paint-tool" data-t="${s}">${shiftIcon(s)} ${SHIFT_NAME[s]}</button>`).join("")
+    + `<button class="chip" aria-pressed="${P.tool === "off"}" data-act="paint-tool" data-t="off">${shiftIcon("off")} إجازة</button>`
+    + `<button class="chip" aria-pressed="${P.tool === "erase"}" data-act="paint-tool" data-t="erase">${shiftIcon("erase")} مسح اليوم</button>`;
+  const legend = S.hospitals.map(h => `<span style="${hcStyle(h)}"><span class="hc-dot"></span>${esc(h.name)}</span>`).join("")
+    + SHIFT_KEYS.map(s => `<span>${ICONS[s]} ${SHIFT_NAME[s]}</span>`).join("");
+
+  app.innerHTML = topbar("الجدول الشهري") + `
+  <section class="card">${monthBar()}</section>
+  <section class="card paint">
+    <div class="paint-head">
+      <label class="switch"><input type="checkbox" id="paint-on" ${P.on ? "checked" : ""}> التعبئة السريعة</label>
+      <span class="hint muted" style="font-size:.82rem">${P.on ? "اختار المستشفى والشيفت ودوس على الأيام" : "شغّلها علشان تملا كذا يوم مرة واحدة"}</span>
+    </div>
+    ${P.on ? `<div class="chips">${hChips}</div><div class="chips">${tChips}</div>` : ""}
+  </section>
+  <section class="card">
+    <div class="cal">${cells}</div>
+    <div class="legend" style="margin-top:12px">${legend}</div>
+  </section>
+  <section class="card">
+    <div class="section-title"><h2>أدوات الشهر</h2></div>
+    <div class="row">
+      <button class="btn" data-act="copy-prev">انسخ جدول الشهر اللي فات</button>
+      <button class="btn" data-act="copy-text">انسخ الجدول كنص</button>
+      <button class="btn" data-act="save-image">احفظ الجدول صورة</button>
+      <button class="btn danger" data-act="clear-month">امسح الشهر</button>
+    </div>
+  </section>`;
+}
+
+function dayChips(list) { return list.length ? `<div class="daychips">${list.map(d => `<span class="daychip num">${N(d)}</span>`).join("")}</div>` : `<span class="muted">مفيش</span>`; }
+function pairLine(p, cls) {
+  const da = new Date(p.a.start.getFullYear(), p.a.start.getMonth(), p.a.start.getDate());
+  return `<div class="list-item ${cls || ""}"><span class="d">${fmtDayShort(da)}</span><span>${SHIFT_NAME[p.a.e.s]} في ${esc(p.a.h.name)} ← بعده ${SHIFT_NAME[p.b.e.s]} في ${esc(p.b.h.name)}${p.gap ? ` (راحة ${N(p.gap)} ساعة بس)` : ""}</span></div>`;
+}
+
+function viewStats() {
+  const y = UI.y, m = UI.m;
+  const st = monthStats(y, m);
+  const totalDays = st.workDays.size;
+  const share = S.hospitals.map(h => { const n = st.per[h.id].days.size; return n ? `<i style="${hcStyle(h)};width:${(n / Math.max(1, S.hospitals.reduce((a, x) => a + st.per[x.id].days.size, 0))) * 100}%"></i>` : ""; }).join("");
+  const hcards = S.hospitals.map(h => {
+    const p = st.per[h.id];
+    const rows = SHIFT_KEYS.map(s => `<div class="shift-row"><span class="ico hc-tint" style="${hcStyle(h)}">${shiftIcon(s, 18)}</span><span class="nm">${SHIFT_NAME[s]}<b class="num">${N(p[s].length)}</b></span>${dayChips(p[s])}</div>`).join("");
+    const pay = p.pay ? `<span>الحساب التقريبي: <b class="num">${N(p.pay)}</b> ${esc(S.currency)}</span>` : "";
+    return `<section class="card hosp-card" style="${hcStyle(h)}">
+      <div class="hosp-head"><h3 class="hc-text"><span class="hc-dot"></span>${esc(h.name)}</h3><div class="big num">${N(p.days.size)} <small>يوم</small></div></div>
+      <div class="shift-rows">${rows}</div>
+      <div class="meta-line"><span>إجمالي الساعات: <b class="num">${N(p.hours)}</b></span><span>عدد الشيفتات: <b class="num">${N(p.day.length + p.night.length + p.full.length)}</b></span>${pay}</div>
+    </section>`;
+  }).join("");
+  const both = st.both.length ? st.both.map(b => `<div class="list-item"><span class="d">${fmtDayShort(parseKey(b.k))}</span><span class="pills">${b.es.map(e => { const h = hosp(e.h); return `<span class="pill hc-tint" style="${hcStyle(h)}">${shiftIcon(e.s)} ${SHIFT_SHORT[e.s]} · ${esc(h.name)}</span>`; }).join("")}</span></div>`).join("") : `<div class="empty-state">مفيش أيام فيها المستشفيين مع بعض الشهر ده.</div>`;
+  const chained = st.an.chained.length ? st.an.chained.map(p => pairLine(p)).join("") : `<div class="empty-state">مفيش شيفتات مطبقة الشهر ده.</div>`;
+  const warns = [
+    ...st.an.overlaps.map(p => pairLine(p, "bad").replace("← بعده", "متداخل مع")),
+    ...st.an.longBlocks.map(b => `<div class="list-item bad"><span class="d">${fmtDayShort(b.items[0].start)}</span><span>شغل متواصل ${N(b.hours)} ساعة من غير راحة (${b.items.map(i => SHIFT_SHORT[i.e.s]).join(" + ")})</span></div>`),
+    ...st.an.shortRest.map(p => pairLine(p, "warn"))
+  ].join("");
+  const payAll = st.pay ? `<div class="tile"><b class="num">${N(st.pay)}</b><span>${esc(S.currency)} تقريبًا</span></div>` : `<div class="tile"><b class="num">${N(st.free)}</b><span>يوم راحة</span></div>`;
+
+  app.innerHTML = topbar("إحصائيات الشهر") + `
+  <section class="card">${monthBar()}</section>
+  <section class="card">
+    <div class="tiles">
+      <div class="tile"><b class="num">${N(totalDays)}</b><span>يوم شغل من ${N(st.dim)}</span></div>
+      <div class="tile"><b class="num">${N(st.hours)}</b><span>ساعة شغل</span></div>
+      <div class="tile"><b class="num">${N(st.offDays.length)}</b><span>إجازة</span></div>
+      ${payAll}
+    </div>
+    ${share ? `<div style="margin-top:12px;display:grid;gap:6px"><div class="label">توزيع الأيام على المستشفيات</div><div class="bar">${share}</div></div>` : ""}
+  </section>
+  ${hcards}
+  <section class="card">
+    <div class="section-title"><h2>أيام في المستشفيين</h2><span class="hint num">${N(st.both.length)} يوم</span></div>
+    <div class="list">${both}</div>
+  </section>
+  <section class="card">
+    <div class="section-title"><h2>شيفتات مطبقة</h2><span class="hint">شيفت بيبدأ أول ما اللي قبله يخلص</span></div>
+    <div class="list">${chained}</div>
+  </section>
+  ${warns ? `<section class="card"><div class="section-title"><h2>تنبيهات</h2><span class="hint">تداخل أو راحة أقل من ٨ ساعات</span></div><div class="list">${warns}</div></section>` : ""}
+  ${st.offDays.length ? `<section class="card"><div class="section-title"><h2>أيام الإجازة</h2></div>${dayChips(st.offDays)}</section>` : ""}`;
+}
+
+function viewSettings() {
+  const hs = S.hospitals.map((h, i) => {
+    const sw = Object.keys(COLORS).map(c => `<button class="swatch" style="--hc:${COLORS[c]}" aria-pressed="${h.color === c}" aria-label="لون" data-act="set-color" data-h="${h.id}" data-c="${c}"></button>`).join("");
+    const tb = (s) => `<div class="timebox"><span class="t">${shiftIcon(s, 16)} ${SHIFT_NAME[s]}</span>
+      <div class="grid2"><div class="field"><label for="t-${h.id}-${s}-s">يبدأ</label><input class="input" type="time" dir="ltr" id="t-${h.id}-${s}-s" value="${h.times[s].start}" data-time="${h.id}|${s}|start"></div>
+      ${s === "full" ? `<div class="field"><label>يخلص</label><div class="input muted" style="display:flex;align-items:center">تاني يوم</div></div>` : `<div class="field"><label for="t-${h.id}-${s}-e">يخلص</label><input class="input" type="time" dir="ltr" id="t-${h.id}-${s}-e" value="${h.times[s].end}" data-time="${h.id}|${s}|end"></div>`}</div></div>`;
+    return `<section class="card" style="${hcStyle(h)};display:grid;gap:12px">
+      <div class="section-title" style="margin:0"><h2 class="hc-text" style="display:flex;gap:8px;align-items:center"><span class="hc-dot"></span>مستشفى ${N(i + 1)}</h2>${S.hospitals.length > 1 ? `<button class="btn small danger" data-act="del-hosp" data-h="${h.id}">احذف</button>` : ""}</div>
+      <div class="field"><label for="n-${h.id}">الاسم</label><input class="input" id="n-${h.id}" value="${esc(h.name)}" data-name="${h.id}" maxlength="40"></div>
+      <div class="field"><label>اللون</label><div class="swatches">${sw}</div></div>
+      <div class="subhead">مواعيد الشيفتات</div>
+      <div class="times">${SHIFT_KEYS.map(tb).join("")}</div>
+      <div class="subhead">سعر الشيفت (اختياري، علشان الحساب التقريبي)</div>
+      <div class="grid3">${SHIFT_KEYS.map(s => `<div class="field"><label for="r-${h.id}-${s}">${SHIFT_NAME[s]}</label><input class="input num" type="number" min="0" inputmode="decimal" id="r-${h.id}-${s}" value="${h.rates[s] || ""}" placeholder="٠" data-rate="${h.id}|${s}"></div>`).join("")}</div>
+    </section>`;
+  }).join("");
+  app.innerHTML = topbar("الإعدادات") + `
+  ${hs}
+  <button class="btn" data-act="add-hosp" style="justify-self:start">${ICONS.plus} ضيف مستشفى</button>
+  <section class="card" style="display:grid;gap:12px">
+    <h2>العرض</h2>
+    <div class="field"><label>شكل الأرقام</label><div class="chips">
+      <button class="chip" aria-pressed="${S.digits === "arab"}" data-act="digits" data-d="arab">١٢٣ عربي</button>
+      <button class="chip" aria-pressed="${S.digits === "latn"}" data-act="digits" data-d="latn">123 إنجليزي</button></div></div>
+    <div class="field"><label for="currency">العملة</label><input class="input" id="currency" value="${esc(S.currency)}" maxlength="12" style="max-width:200px"></div>
+  </section>
+  <section class="card" style="display:grid;gap:12px">
+    <h2>نسخة احتياطية</h2>
+    <p class="muted" style="margin:0">بياناتك محفوظة على الجهاز ده بس. اعمل نسخة احتياطية كل فترة، أو لو هتنقل لموبايل تاني.</p>
+    <div class="row">
+      <button class="btn" data-act="export">نزّل ملف النسخة</button>
+      <button class="btn" data-act="copy-backup">انسخ النسخة كنص</button>
+      <label class="btn" for="import-file">استرجع من ملف</label>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+    </div>
+    <div class="field"><label for="import-text">أو الصق نص النسخة هنا</label><textarea class="input" id="import-text" dir="ltr" placeholder="{ ... }"></textarea></div>
+    <div class="row"><button class="btn" data-act="import-text">استرجع من النص</button></div>
+  </section>
+  <section class="card" style="display:grid;gap:12px">
+    <h2>مسح كل حاجة</h2>
+    <div class="row"><button class="btn danger" data-act="reset">امسح كل البيانات</button></div>
+  </section>`;
+}
+
+/* ---------- tabs ---------- */
+const TABS = [["today", "النهارده"], ["month", "الجدول"], ["stats", "الإحصائيات"], ["settings", "الإعدادات"]];
+function renderTabs() {
+  $("#tabs").innerHTML = TABS.map(([v, l]) => `<a class="tab" href="#${v}" data-nav="${v}" ${UI.view === v ? 'aria-current="page"' : ""}>${ICONS[v]}<span>${l}</span></a>`).join("");
+}
+function render() {
+  renderTabs();
+  ({ today: viewToday, month: viewMonth, stats: viewStats, settings: viewSettings }[UI.view] || viewToday)();
+}
+function go(v) {
+  UI.view = v;
+  try { if (location.hash !== "#" + v) history.replaceState(null, "", "#" + v); } catch (e) { try { location.hash = v; } catch (e2) {} }
+  render(); window.scrollTo(0, 0);
+}
+
+/* ---------- toast & modal ---------- */
+let toastT;
+function toast(msg) {
+  let t = $(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+  t.innerHTML = `<div>${esc(msg)}</div>`; t.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2600);
+}
+function closeLayer() { $("#layer").innerHTML = ""; document.body.style.overflow = ""; }
+function openLayer(html) {
+  $("#layer").innerHTML = `<div class="overlay" data-act="overlay"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;
+  document.body.style.overflow = "hidden";
+}
+function confirmBox(msg, okLabel) {
+  return new Promise(res => {
+    openLayer(`<div class="sheet-head"><h2>متأكد؟</h2></div><p style="margin:0">${esc(msg)}</p>
+      <div class="row"><button class="btn danger" id="cf-ok">${esc(okLabel || "أيوه")}</button><button class="btn" id="cf-no">لأ، ارجع</button></div>`);
+    $("#cf-ok").onclick = () => { closeLayer(); res(true); };
+    $("#cf-no").onclick = () => { closeLayer(); res(false); };
+  });
+}
+
+/* ---------- day sheet ---------- */
+const DS = { k: null, h: null };
+function openDay(k) {
+  DS.k = k; if (!DS.h || !hosp(DS.h)) DS.h = S.hospitals[0].id;
+  renderDay();
+}
+function renderDay() {
+  const k = DS.k, dt = parseKey(k), es = entriesOf(k);
+  const lines = es.length ? es.map((e, i) => { const h = hosp(e.h); return `<div class="entry-line hc-tint" style="${hcStyle(h)}">${shiftIcon(e.s, 22)}<div class="grow"><b>${SHIFT_NAME[e.s]} · ${esc(h.name)}</b><small>${shiftTimesLabel(h, e.s)}</small></div><button class="icon-btn" data-act="del-entry" data-i="${i}" aria-label="احذف">${ICONS.erase}</button></div>`; }).join("")
+    : `<div class="empty-state">${S.off[k] ? "اليوم ده إجازة." : "مفيش شيفتات في اليوم ده."}</div>`;
+  const f = dayFlags(k);
+  const warn = f.overlap ? `<div class="list-item bad">في شيفتين متداخلين في الوقت. اتأكد إن ده صح.</div>` : f.chained ? `<div class="list-item warn">الشغل هنا مطبق: شيفت بيبدأ أول ما اللي قبله يخلص.</div>` : f.shortRest ? `<div class="list-item warn">الراحة بين الشيفتات أقل من ٨ ساعات.</div>` : "";
+  const hChips = S.hospitals.map(h => `<button class="chip h" style="${hcStyle(h)}" aria-pressed="${DS.h === h.id}" data-act="ds-h" data-h="${h.id}"><span class="hc-dot"></span>${esc(h.name)}</button>`).join("");
+  const add = SHIFT_KEYS.map(s => `<button class="btn" data-act="ds-add" data-s="${s}">${shiftIcon(s, 16)} ${SHIFT_NAME[s]}</button>`).join("");
+  openLayer(`
+    <div class="sheet-head"><div><div class="label">${N(dt.getFullYear())}</div><h2>${fmtDayLong(dt)}</h2></div><button class="icon-btn" data-act="close" aria-label="اقفل">${ICONS.close}</button></div>
+    <div style="display:grid;gap:8px">${lines}</div>${warn}
+    <div class="addbox"><div class="label">ضيف شيفت</div><div class="chips">${hChips}</div><div class="row">${add}</div></div>
+    <div class="row"><label class="switch"><input type="checkbox" id="ds-off" ${S.off[k] ? "checked" : ""}> اليوم ده إجازة</label></div>
+    <div class="field"><label for="ds-note">ملاحظة</label><textarea class="input" id="ds-note" placeholder="مثلًا: بدّلت مع زميل">${esc(S.notes[k] || "")}</textarea></div>
+    <div class="row"><button class="btn primary" data-act="close">تمام</button>
+      <button class="btn small ghost" data-act="ds-move" data-n="-1">${ICONS.prev} اليوم اللي قبله</button>
+      <button class="btn small ghost" data-act="ds-move" data-n="1">اليوم اللي بعده ${ICONS.next}</button></div>`);
+}
+function addEntry(k, h, s) {
+  const list = S.entries[k] || (S.entries[k] = []);
+  if (list.some(e => e.h === h && e.s === s)) return false;
+  list.push({ h, s });
+  list.sort((a, b) => shiftSpan(hosp(a.h), a.s).st - shiftSpan(hosp(b.h), b.s).st);
+  delete S.off[k];
+  return true;
+}
+function cleanDay(k) { if (S.entries[k] && !S.entries[k].length) delete S.entries[k]; }
+
+/* ---------- export helpers ---------- */
+function monthText(y, m) {
+  const dim = daysInMonth(y, m), lines = [`جدول ${MONTHS[m]} ${N(y)}`, ""];
+  for (let d = 1; d <= dim; d++) {
+    const k = keyOf(y, m, d), es = entriesOf(k), dt = new Date(y, m, d);
+    if (!es.length && !S.off[k]) continue;
+    const txt = es.length ? es.map(e => `${SHIFT_NAME[e.s]} - ${hosp(e.h).name}`).join(" + ") : "إجازة";
+    lines.push(`${WEEKDAYS[dt.getDay()]} ${N(d)}: ${txt}`);
+  }
+  const st = monthStats(y, m);
+  lines.push("");
+  S.hospitals.forEach(h => { const p = st.per[h.id]; lines.push(`${h.name}: ${N(p.days.size)} يوم (نهار ${N(p.day.length)}، ليل ${N(p.night.length)}، 24 ساعة ${N(p.full.length)})`); });
+  lines.push(`إجمالي: ${N(st.workDays.size)} يوم، ${N(st.hours)} ساعة`);
+  return lines.join("\n");
+}
+async function copyText(text, okMsg) {
+  try { await navigator.clipboard.writeText(text); toast(okMsg); }
+  catch (e) {
+    openLayer(`<div class="sheet-head"><h2>انسخ النص</h2><button class="icon-btn" data-act="close" aria-label="اقفل">${ICONS.close}</button></div>
+      <p class="muted" style="margin:0">النسخ التلقائي مش متاح هنا. حدد النص وانسخه.</p><textarea class="input" id="copy-area" style="min-height:240px">${esc(text)}</textarea>`);
+    const a = $("#copy-area"); a.focus(); a.select();
+  }
+}
+function downloadBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+async function shareOrDownload(blob, name, title) {
+  try {
+    const file = new File([blob], name, { type: blob.type });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title }); return; }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  downloadBlob(blob, name); toast("اتحفظ الملف");
+}
+function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+async function monthImage(y, m) {
+  try { await document.fonts.ready; } catch (e) {}
+  const W = 1080, pad0 = 48, cols = 7, gap = 10;
+  const dim = daysInMonth(y, m), lead = (new Date(y, m, 1).getDay() + 1) % 7, rows = Math.ceil((lead + dim) / 7);
+  const cw = (W - pad0 * 2 - gap * 6) / cols, ch = 128;
+  const st = monthStats(y, m);
+  const H = 190 + rows * (ch + gap) + 60 + S.hospitals.length * 52 + 40;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  const bg = "#ffffff", ink = "#15201e", muted = "#5b6a66", line = "#d8e0de";
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  x.direction = "rtl"; x.textAlign = "right"; x.textBaseline = "alphabetic";
+  const disp = '"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif', body = '"IBM Plex Sans Arabic",Tahoma,sans-serif';
+  x.fillStyle = ink; x.font = `700 44px ${disp}`; x.fillText(`جدول ${MONTHS[m]} ${N(y)}`, W - pad0, 86);
+  x.fillStyle = muted; x.font = `500 24px ${body}`;
+  x.fillText(`${N(st.workDays.size)} يوم شغل · ${N(st.hours)} ساعة`, W - pad0, 124);
+  const order = [6, 0, 1, 2, 3, 4, 5];
+  x.textAlign = "center"; x.font = `600 22px ${body}`;
+  order.forEach((wd, i) => { const cx = W - pad0 - i * (cw + gap) - cw / 2; x.fillText(WD_SHORT[wd], cx, 172); });
+  const rr = (X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
+  for (let d = 1; d <= dim; d++) {
+    const idx = lead + d - 1, r = Math.floor(idx / 7), col = idx % 7;
+    const X = W - pad0 - (col + 1) * cw - col * gap, Y = 190 + r * (ch + gap);
+    const k = keyOf(y, m, d), es = entriesOf(k);
+    rr(X, Y, cw, ch, 14); x.fillStyle = S.off[k] && !es.length ? "#f1f3f2" : bg; x.fill(); x.strokeStyle = line; x.lineWidth = 2; x.stroke();
+    x.textAlign = "right"; x.fillStyle = muted; x.font = `600 22px ${body}`; x.fillText(N(d), X + cw - 12, Y + 30);
+    es.slice(0, 2).forEach((e, i) => {
+      const h = hosp(e.h), col2 = COLORS[h.color];
+      const py = Y + 44 + i * 38;
+      rr(X + 8, py, cw - 16, 32, 8); x.fillStyle = col2 + "26"; x.fill();
+      x.fillStyle = col2; x.textAlign = "center"; x.font = `700 20px ${body}`; x.fillText(SHIFT_SHORT[e.s], X + cw / 2, py + 23);
+    });
+    if (S.off[k] && !es.length) { x.textAlign = "center"; x.fillStyle = muted; x.font = `600 20px ${body}`; x.fillText("إجازة", X + cw / 2, Y + 80); }
+  }
+  let ly = 190 + rows * (ch + gap) + 40;
+  x.textAlign = "right";
+  S.hospitals.forEach(h => {
+    const p = st.per[h.id];
+    x.fillStyle = COLORS[h.color]; x.beginPath(); x.arc(W - pad0 - 10, ly - 8, 10, 0, Math.PI * 2); x.fill();
+    x.fillStyle = ink; x.font = `600 26px ${body}`;
+    x.fillText(`${h.name}: ${N(p.days.size)} يوم — نهار ${N(p.day.length)} · ليل ${N(p.night.length)} · 24 ساعة ${N(p.full.length)}`, W - pad0 - 32, ly);
+    ly += 52;
+  });
+  return new Promise(res => c.toBlob(res, "image/png"));
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", async ev => {
+  const nav = ev.target.closest("[data-nav]");
+  if (nav) { ev.preventDefault(); go(nav.dataset.nav); return; }
+  const el = ev.target.closest("[data-act]");
+  if (!el) return;
+  const act = el.dataset.act;
+  if (act === "overlay") { if (ev.target === el) { closeLayer(); render(); } return; }
+  switch (act) {
+    case "close": closeLayer(); render(); break;
+    case "prev-month": UI.m--; if (UI.m < 0) { UI.m = 11; UI.y--; } render(); break;
+    case "next-month": UI.m++; if (UI.m > 11) { UI.m = 0; UI.y++; } render(); break;
+    case "open-day": openDay(el.dataset.k); break;
+    case "tap-day": {
+      const k = el.dataset.k, P = UI.paint;
+      if (!P.on) { openDay(k); break; }
+      if (P.tool === "erase") { delete S.entries[k]; delete S.off[k]; }
+      else if (P.tool === "off") { if (S.off[k]) delete S.off[k]; else { S.off[k] = true; delete S.entries[k]; } }
+      else {
+        const list = S.entries[k] || [];
+        const i = list.findIndex(e => e.h === P.h && e.s === P.tool);
+        if (i >= 0) { list.splice(i, 1); cleanDay(k); } else addEntry(k, P.h, P.tool);
+      }
+      save(); render(); break;
+    }
+    case "paint-h": UI.paint.h = el.dataset.h; if (UI.paint.tool === "off" || UI.paint.tool === "erase") UI.paint.tool = "day"; render(); break;
+    case "paint-tool": UI.paint.tool = el.dataset.t; render(); break;
+    case "ds-h": DS.h = el.dataset.h; renderDay(); break;
+    case "ds-add": if (!addEntry(DS.k, DS.h, el.dataset.s)) toast("الشيفت ده موجود بالفعل"); save(); renderDay(); break;
+    case "del-entry": { const l = S.entries[DS.k]; if (l) { l.splice(+el.dataset.i, 1); cleanDay(DS.k); } save(); renderDay(); break; }
+    case "ds-move": { const d = addDays(parseKey(DS.k), +el.dataset.n); DS.k = keyOfDate(d); renderDay(); break; }
+    case "clear-sample": S.entries = {}; S.off = {}; S.notes = {}; S.sample = false; save(); toast("اتمسح المثال. ابدأ من الإعدادات بأسماء المستشفيات."); go("settings"); break;
+    case "copy-prev": {
+      const py = UI.m === 0 ? UI.y - 1 : UI.y, pm = UI.m === 0 ? 11 : UI.m - 1;
+      const dim = daysInMonth(UI.y, UI.m), pdim = daysInMonth(py, pm);
+      let any = false; for (let d = 1; d <= pdim; d++) { const k = keyOf(py, pm, d); if (entriesOf(k).length || S.off[k]) { any = true; break; } }
+      if (!any) { toast(`مفيش جدول في ${MONTHS[pm]}`); break; }
+      if (!(await confirmBox(`هيتنسخ جدول ${MONTHS[pm]} على ${MONTHS[UI.m]} بنفس أرقام الأيام، واللي متسجل في ${MONTHS[UI.m]} هيتمسح.`, "انسخ"))) { render(); break; }
+      for (let d = 1; d <= dim; d++) {
+        const k = keyOf(UI.y, UI.m, d); delete S.entries[k]; delete S.off[k];
+        if (d > pdim) continue;
+        const pk = keyOf(py, pm, d);
+        if (entriesOf(pk).length) S.entries[k] = entriesOf(pk).map(e => ({ ...e }));
+        if (S.off[pk]) S.off[k] = true;
+      }
+      save(); render(); toast("اتنسخ الجدول"); break;
+    }
+    case "clear-month": {
+      if (!(await confirmBox(`هيتمسح كل جدول ${MONTHS[UI.m]} ${N(UI.y)}.`, "امسح"))) { render(); break; }
+      const dim = daysInMonth(UI.y, UI.m);
+      for (let d = 1; d <= dim; d++) { const k = keyOf(UI.y, UI.m, d); delete S.entries[k]; delete S.off[k]; delete S.notes[k]; }
+      save(); render(); toast("اتمسح الشهر"); break;
+    }
+    case "copy-text": copyText(monthText(UI.y, UI.m), "اتنسخ الجدول. ابعته في أي شات."); break;
+    case "save-image": { toast("بجهّز الصورة..."); const b = await monthImage(UI.y, UI.m); if (b) shareOrDownload(b, `جدول-${MONTHS[UI.m]}-${UI.y}.png`, `جدول ${MONTHS[UI.m]}`); break; }
+    case "set-color": hosp(el.dataset.h).color = el.dataset.c; save(); render(); break;
+    case "add-hosp": {
+      const used = new Set(S.hospitals.map(h => h.color));
+      const color = Object.keys(COLORS).find(c => !used.has(c)) || "slate";
+      S.hospitals.push({ id: "h" + Date.now().toString(36), name: `مستشفى ${S.hospitals.length + 1}`, color, times: defaultTimes(), rates: { day: 0, night: 0, full: 0 } });
+      save(); render(); break;
+    }
+    case "del-hosp": {
+      const h = hosp(el.dataset.h);
+      if (!(await confirmBox(`هتتحذف "${h.name}" وكل الشيفتات بتاعتها من الجدول.`, "احذف"))) { render(); break; }
+      S.hospitals = S.hospitals.filter(x => x.id !== h.id);
+      Object.keys(S.entries).forEach(k => { S.entries[k] = S.entries[k].filter(e => e.h !== h.id); cleanDay(k); });
+      if (UI.paint.h === h.id) UI.paint.h = S.hospitals[0].id;
+      save(); render(); break;
+    }
+    case "digits": S.digits = el.dataset.d; save(); render(); break;
+    case "export": shareOrDownload(new Blob([JSON.stringify(S, null, 1)], { type: "application/json" }), `gadwal-backup-${keyOfDate(today())}.json`, "نسخة احتياطية"); break;
+    case "copy-backup": copyText(JSON.stringify(S), "اتنسخت النسخة الاحتياطية"); break;
+    case "import-text": importData($("#import-text").value); break;
+    case "reset": {
+      if (!(await confirmBox("هتتمسح كل الشيفتات والإعدادات من الجهاز ده.", "امسح كله"))) { render(); break; }
+      S = defaultState(); save(); go("settings"); toast("اتمسح كل حاجة"); break;
+    }
+  }
+});
+function importData(text) {
+  try {
+    const o = JSON.parse(text);
+    if (!o || !Array.isArray(o.hospitals)) throw new Error("bad");
+    S = normalize(o); S.sample = false; save(); render(); toast("اترجعت البيانات");
+  } catch (e) { toast("الملف ده مش نسخة احتياطية صحيحة"); }
+}
+document.addEventListener("change", ev => {
+  const t = ev.target;
+  if (t.id === "paint-on") { UI.paint.on = t.checked; if (!hosp(UI.paint.h)) UI.paint.h = S.hospitals[0].id; render(); return; }
+  if (t.id === "ds-off") { if (t.checked) { S.off[DS.k] = true; delete S.entries[DS.k]; } else delete S.off[DS.k]; save(); renderDay(); return; }
+  if (t.id === "import-file" && t.files[0]) { const r = new FileReader(); r.onload = () => importData(r.result); r.readAsText(t.files[0]); return; }
+  if (t.dataset.time) { const [h, s, f] = t.dataset.time.split("|"); if (t.value) { hosp(h).times[s][f] = t.value; save(); } return; }
+  if (t.dataset.rate) { const [h, s] = t.dataset.rate.split("|"); hosp(h).rates[s] = Math.max(0, Number(t.value) || 0); save(); return; }
+});
+document.addEventListener("input", ev => {
+  const t = ev.target;
+  if (t.dataset.name) { hosp(t.dataset.name).name = t.value.trim() || "مستشفى"; save(); return; }
+  if (t.id === "currency") { S.currency = t.value.trim() || "جنيه"; save(); return; }
+  if (t.id === "ds-note") { const v = t.value.trim(); if (v) S.notes[DS.k] = v; else delete S.notes[DS.k]; save(); }
+});
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && $("#layer").innerHTML) { closeLayer(); render(); } });
+window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (TABS.some(t => t[0] === v) && v !== UI.view) { UI.view = v; render(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("#layer").innerHTML) render(); });
+
+/* ---------- boot ---------- */
+load();
+const h0 = location.hash.slice(1); if (TABS.some(t => t[0] === h0)) UI.view = h0;
+UI.paint.h = S.hospitals[0].id;
+render();
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) { navigator.serviceWorker.register("sw.js").catch(() => {}); }
+})();
+</script>
+</body>
+</html>
