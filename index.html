@@ -288,6 +288,29 @@ details.more > div { margin-top: 12px; display: grid; gap: 12px; }
 .notif-state.blocked .st-dot { background: var(--danger); }
 .small-note { font-size: .84rem; color: var(--muted); margin: 0; }
 
+/* install */
+.install-card { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 18px; min-width: 0;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), var(--surface) 70%);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); box-shadow: var(--shadow); }
+.ic-logo { width: 50px; height: 50px; border-radius: 13px; overflow: hidden; flex: none; box-shadow: 0 4px 12px rgb(10 124 110 / 25%); }
+.ic-logo svg { width: 100%; height: 100%; display: block; }
+.ic-text { flex: 1; min-width: 0; line-height: 1.4; }
+.ic-text b { display: block; font-family: var(--font-display); font-size: 1rem; }
+.ic-text small { color: var(--muted); font-size: .84rem; }
+.ic-actions { display: flex; flex-direction: column; gap: 4px; align-items: stretch; flex: none; }
+.ic-actions .btn { min-height: 40px; padding-inline: 16px; }
+.ic-later { border: 0; background: none; color: var(--muted); font-size: .8rem; font-weight: 600; padding: 2px; }
+.steps { display: grid; gap: 10px; }
+.step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: var(--surface-2); }
+.step .sn { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; font-family: var(--font-display); }
+.step p { margin: 0; line-height: 1.7; }
+.kico { display: inline-grid; place-items: center; vertical-align: -8px; width: 30px; height: 30px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); color: #0a84ff; margin-inline: 2px; }
+.kico svg { width: 18px; height: 18px; }
+.kico.droid { color: var(--ink); }
+.link-box { display: flex; gap: 8px; align-items: center; padding: 8px 8px 8px 12px; border-radius: 12px; background: var(--surface-2); border: 1px dashed var(--line); min-width: 0; }
+.link-box code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: ltr; text-align: left; font-size: .9rem; }
+.big-install { min-height: 56px; font-size: 1.1rem; }
+
 /* bottom nav */
 .tabs { position: fixed; inset: auto 0 0 0; z-index: 20; pointer-events: none;
   padding: 0 max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
@@ -370,6 +393,12 @@ const ICONS = {
   copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
   image:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>',
   text:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l4-4 4 4M12 3v12"/><path d="M8 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg>',
+  addsq:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
+  kebab:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
+  dots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+  compass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>',
+  download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
   logo:'<svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19c3ad"/><stop offset=".55" stop-color="#0a8a7a"/><stop offset="1" stop-color="#064f47"/></linearGradient><linearGradient id="day" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc24b"/><stop offset="1" stop-color="#ff6b57"/></linearGradient><linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5bd6"/><stop offset="1" stop-color="#26246b"/></linearGradient><linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9f6f3"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#032b26" flood-opacity=".35"/></filter><clipPath id="tileclip"><rect width="512" height="512" rx="116"/></clipPath><clipPath id="disc"><circle cx="256" cy="300" r="98"/></clipPath></defs><g id="tile"><rect width="512" height="512" rx="116" fill="url(#bg)"/><circle cx="96" cy="60" r="220" fill="#ffffff" opacity=".08" clip-path="url(#tileclip)"/></g><g id="mark"><rect x="92" y="118" width="328" height="318" rx="66" fill="url(#paper)" filter="url(#sh)"/><path d="M92 184a66 66 0 0 1 66-66h196a66 66 0 0 1 66 66v8H92z" fill="#d3f1eb"/><rect x="170" y="84" width="34" height="80" rx="17" fill="#064f47"/><rect x="308" y="84" width="34" height="80" rx="17" fill="#064f47"/><g clip-path="url(#disc)"><rect x="150" y="196" width="212" height="212" fill="url(#night)"/><path d="M150 196h212L150 408z" fill="url(#day)"/><circle cx="318" cy="352" r="6" fill="#ffffff" opacity=".9"/><circle cx="336" cy="320" r="3.5" fill="#ffffff" opacity=".75"/><circle cx="296" cy="374" r="3" fill="#ffffff" opacity=".6"/></g><path d="M232 238h48a6 6 0 0 1 6 6v32h32a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6h-32v32a6 6 0 0 1-6 6h-48a6 6 0 0 1-6-6v-32h-32a6 6 0 0 1-6-6v-36a6 6 0 0 1 6-6h32v-32a6 6 0 0 1 6-6z" fill="#ffffff"/></g></svg>',
   brand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M12 12.5v5M9.5 15h5"/></svg>'
 };
@@ -577,7 +606,7 @@ function topbar(sub) {
     <div class="head-actions">
       <button class="icon-btn" data-act="cycle-theme" aria-label="الوضع: ${THEME_NAME[S.theme]}" title="الوضع: ${THEME_NAME[S.theme]}">${ICONS[THEME_ICON[S.theme]]}</button>
     </div>
-  </header>${S.sample ? `<div class="banner"><span>دي بيانات مثال علشان تشوف شكل التطبيق.</span><button class="btn small" data-act="clear-sample">امسح المثال وابدأ جدولي</button></div>` : ""}${!saveOk ? `<div class="banner">المتصفح مش بيحفظ البيانات هنا (ممكن تكون في التصفح الخفي). اعمل نسخة احتياطية من الإعدادات.</div>` : ""}`;
+  </header>${installCard()}${S.sample ? `<div class="banner"><span>دي بيانات مثال علشان تشوف شكل التطبيق.</span><button class="btn small" data-act="clear-sample">امسح المثال وابدأ جدولي</button></div>` : ""}${!saveOk ? `<div class="banner">المتصفح مش بيحفظ البيانات هنا (ممكن تكون في التصفح الخفي). اعمل نسخة احتياطية من الإعدادات.</div>` : ""}`;
 }
 
 function currentOrNext() {
@@ -929,6 +958,11 @@ function viewSettings() {
     <p class="small-note">الإشعارات بتوصل والتطبيق متثبت على الشاشة الرئيسية ومفتوح أو في الخلفية. علشان التنبيه يوصلك حتى لو التطبيق مقفول خالص، ضيف الشيفتات لتقويم الموبايل، وهو هيرن قبل كل شيفت.</p>
     <button class="btn" data-act="export-ics-now">${ICONS.cal} ضيف شيفتات الشهر ده لتقويم الموبايل</button>
   </section>
+  <section class="card" style="display:grid;gap:12px">
+    <h2>التطبيق</h2>
+    ${isStandalone() ? `<div class="notif-state on"><span class="st-dot"></span><span>التطبيق متثبت على الجهاز ده</span></div>` : `<button class="btn primary block" data-act="install">${ICONS.download} نزّل التطبيق على موبايلك</button>`}
+    <button class="btn block" data-act="share-app">${ICONS.share} ابعت التطبيق لحد</button>
+  </section>
   ${hs}
   <button class="btn" data-act="add-hosp" style="justify-self:start">${ICONS.plus} ضيف مستشفى</button>
   <section class="card" style="display:grid;gap:14px">
@@ -957,6 +991,84 @@ function viewSettings() {
     <h2>مسح كل حاجة</h2>
     <div class="row"><button class="btn danger" data-act="reset">امسح كل البيانات</button></div>
   </section>`;
+}
+
+/* ---------- install ---------- */
+const PUBLIC_URL = "https://didamony.github.io/gadwal/";
+const APP_URL = /github\.io$|^localhost$|^127\./.test(location.hostname) ? location.origin + location.pathname.replace(/index\.html$/, "") : PUBLIC_URL;
+let deferredPrompt = null;
+function device() {
+  const ua = navigator.userAgent || "";
+  const ios = isIOS(), android = /android/i.test(ua);
+  const inApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|Twitter|Snapchat|TikTok|musical_ly|WhatsApp|GSA\/|; wv\)|GitHub/i.test(ua);
+  const iosBrowser = !ios ? "" : /CriOS/.test(ua) ? "chrome" : /FxiOS|EdgiOS|OPiOS/.test(ua) ? "other" : inApp ? "inapp" : "safari";
+  return { ios, android, inApp, iosBrowser, desktop: !ios && !android };
+}
+function installLater() { try { return Date.now() - (+localStorage.getItem("gadwal.installLater") || 0) < 3 * 86400000; } catch (e) { return false; } }
+function installCard() {
+  if (isStandalone() || installLater()) return "";
+  const d = device();
+  const one = !!deferredPrompt;
+  const sub = one ? "بضغطة واحدة، ويفتح زي أي تطبيق ويبعتلك إشعارات"
+    : d.ios ? "ضيفه للشاشة الرئيسية علشان يفتح كتطبيق وتوصلك الإشعارات"
+    : "نزّله على موبايلك علشان يفتح كتطبيق وتوصلك الإشعارات";
+  return `<div class="install-card"><div class="ic-logo">${ICONS.logo}</div>
+    <div class="ic-text"><b>نزّل تطبيق جدولي</b><small>${sub}</small></div>
+    <div class="ic-actions"><button class="btn primary small" data-act="install">${one ? ICONS.download + " ثبّت" : "إزاي؟"}</button><button class="ic-later" data-act="install-later">بعدين</button></div></div>`;
+}
+async function doInstall() {
+  if (deferredPrompt) {
+    const p = deferredPrompt; deferredPrompt = null;
+    try { p.prompt(); const r = await p.userChoice; if (r && r.outcome === "accepted") { toast("بيتثبت دلوقتي، هتلاقيه على الشاشة الرئيسية"); closeLayer(); } } catch (e) { openInstallGuide(); return; }
+    render(); return;
+  }
+  openInstallGuide();
+}
+const kico = (name, cls) => `<span class="kico ${cls || ""}">${ICONS[name]}</span>`;
+function step(n, html) { return `<div class="step"><span class="sn">${N(n)}</span><p>${html}</p></div>`; }
+function linkBox() { return `<div class="link-box"><code>${esc(APP_URL)}</code><button class="btn small" data-act="copy-app-link">${ICONS.copy} انسخ</button></div>`; }
+function openInstallGuide() {
+  const d = device();
+  let body = "", n = 1;
+  const after = () => step(n++, `افتح <b>جدولي</b> من الشاشة الرئيسية، وفعّل الإشعارات من <b>الإعدادات</b>.`);
+  if (isStandalone()) {
+    body = `<div class="banner info"><span>التطبيق متثبت عندك بالفعل ✅</span></div>`;
+  } else if (d.ios) {
+    if (d.iosBrowser === "inapp") {
+      body += step(n++, `إنت فاتح اللينك من جوه تطبيق تاني. دوس على ${kico("dots")} أو ${kico("compass")} واختار <b>«فتح في Safari»</b>. أو انسخ اللينك وافتحه في Safari.`) + linkBox();
+    }
+    if (d.iosBrowser === "chrome") {
+      body += step(n++, `دوس على زرار المشاركة ${kico("share")} فوق جنب العنوان.`);
+    } else {
+      body += step(n++, `في Safari دوس على زرار المشاركة ${kico("share")} تحت في نص الشاشة. لو مش ظاهر، دوس على ${kico("dots")} جنب العنوان وبعدين <b>مشاركة</b>.`);
+    }
+    body += step(n++, `انزل شوية واختار ${kico("addsq")} <b>«إضافة إلى الشاشة الرئيسية»</b>.`);
+    body += step(n++, `دوس <b>«إضافة»</b> فوق في الركن.`);
+    body += after();
+    body += `<p class="small-note">الإشعارات على الآيفون محتاجة iOS 16.4 أو أحدث، والتطبيق مفتوح من الأيقونة.</p>`;
+  } else if (d.android) {
+    if (deferredPrompt) {
+      body += `<button class="btn primary block big-install" data-act="install">${ICONS.download} ثبّت التطبيق دلوقتي</button><p class="small-note" style="text-align:center">ضغطة واحدة وبعدين «تثبيت».</p>`;
+    } else {
+      if (d.inApp) body += step(n++, `إنت فاتح اللينك من جوه تطبيق تاني. دوس على ${kico("kebab", "droid")} واختار <b>«فتح في Chrome»</b>، أو انسخ اللينك وافتحه في Chrome.`) + linkBox();
+      body += step(n++, `في Chrome دوس على ${kico("kebab", "droid")} فوق في الركن.`);
+      body += step(n++, `اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.`);
+      body += step(n++, `دوس <b>«تثبيت»</b>.`);
+      body += after();
+    }
+  } else {
+    if (deferredPrompt) body += `<button class="btn primary block big-install" data-act="install">${ICONS.download} ثبّت التطبيق على الجهاز ده</button>`;
+    body += step(n++, `افتح اللينك ده من موبايلك (أندرويد أو آيفون):`) + linkBox();
+    body += step(n++, `على أندرويد هيظهرلك زرار <b>«ثبّت»</b>، وعلى الآيفون هيظهرلك شرح الخطوات.`);
+  }
+  openLayer(`<div class="sheet-head"><div style="display:flex;gap:12px;align-items:center"><div class="ic-logo">${ICONS.logo}</div><div><h2>نزّل تطبيق جدولي</h2><div class="label">مجاني ومن غير متجر التطبيقات</div></div></div><button class="icon-btn" data-act="close" aria-label="اقفل">${ICONS.close}</button></div>
+    <div class="steps">${body}</div>
+    <button class="btn block" data-act="share-app">${ICONS.share} ابعت التطبيق لحد</button>`);
+}
+async function shareApp() {
+  const data = { title: "جدول شيفتاتي", text: "تطبيق لتنظيم شيفتات الشغل في أكتر من مستشفى", url: APP_URL };
+  try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  copyText(APP_URL, "اتنسخ لينك التطبيق");
 }
 
 /* ---------- tabs ---------- */
@@ -1007,6 +1119,7 @@ function openWelcome() {
       <input class="input big-input" id="w-${h.id}" data-wname="${h.id}" placeholder="${i === 0 ? "مثلًا: مستشفى الجامعة" : "مثلًا: مستشفى السلام"}" maxlength="40"></div>`).join("")}
     <p class="small-note">الشيفتات متظبطة: النهار من ٨ ص لـ ٨ م، والليل من ٨ م لـ ٨ ص، والـ 24 من ٨ ص لـ ٨ ص.</p>
     <button class="btn primary block" data-act="welcome-start">ابدأ جدولي</button>
+    ${isStandalone() ? "" : `<button class="btn block" data-act="install-guide">${ICONS.download} إزاي أنزّل التطبيق على موبايلي؟</button>`}
     <button class="btn ghost block" data-act="welcome-sample">اتفرج على المثال الأول</button>`);
 }
 function applyWelcomeNames() {
@@ -1147,6 +1260,11 @@ document.addEventListener("click", async ev => {
   if (act === "overlay") { if (ev.target === el && !$("[data-act='welcome-start']")) { closeLayer(); render(); } return; }
   switch (act) {
     case "close": closeLayer(); render(); break;
+    case "install": doInstall(); break;
+    case "install-guide": openInstallGuide(); break;
+    case "install-later": try { localStorage.setItem("gadwal.installLater", String(Date.now())); } catch (e) {} render(); toast("تقدر تنزّله بعدين من الإعدادات"); break;
+    case "copy-app-link": copyText(APP_URL, "اتنسخ لينك التطبيق"); break;
+    case "share-app": shareApp(); break;
     case "cycle-theme": S.theme = { system: "light", light: "dark", dark: "system" }[S.theme]; applyTheme(); save(); render(); toast(`الوضع: ${THEME_NAME[S.theme]}`); break;
     case "set-theme": S.theme = el.dataset.t; applyTheme(); save(); render(); break;
     case "prev-month": UI.m--; if (UI.m < 0) { UI.m = 11; UI.y--; } render(); break;
@@ -1250,6 +1368,8 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { ch
 if (window.matchMedia) { try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme); } catch (e) {} }
 
 /* ---------- boot ---------- */
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; if (!$("#layer").innerHTML) render(); });
+window.addEventListener("appinstalled", () => { deferredPrompt = null; toast("اتثبت التطبيق 🎉 افتحه من الشاشة الرئيسية"); render(); });
 load();
 applyTheme();
 const h0 = location.hash.slice(1); if (TABS.some(t => t[0] === h0)) UI.view = h0;
