@@ -984,11 +984,15 @@ function viewSettings() {
       <button class="btn" data-act="export">تنزيل ملف النسخة</button>
       <button class="btn" data-act="copy-backup">نسخها كنص</button>
     </div>
-    <label class="btn" for="import-file">استعادة من ملف</label>
-    <input type="file" id="import-file" accept="application/json,.json" hidden>
-    <details class="more"><summary>استعادة من نص</summary><div>
-      <textarea class="input" id="import-text" dir="ltr" placeholder="{ ... }"></textarea>
-      <button class="btn" data-act="import-text">استعادة</button></div></details>
+    <div class="subhead" style="margin-top:6px">استعادة نسخة</div>
+    <button class="btn primary block" data-act="paste-restore">${ICONS.copy} لصق النسخة واستعادتها</button>
+    <p class="small-note">انسخ نص النسخة الاحتياطية أولًا، ثم اضغط الزر. إذا ظهرت لك كلمة «لصق» اضغط عليها.</p>
+    <details class="more" id="restore-more"><summary>طرق أخرى للاستعادة</summary><div>
+      <div class="field"><label for="import-text">الصق النص هنا (المس الخانة مطولًا ثم اختر «لصق»)</label>
+      <textarea class="input" id="import-text" dir="ltr" placeholder="{ ... }"></textarea></div>
+      <button class="btn" data-act="import-text">استعادة من النص</button>
+      <label class="btn" for="import-file">استعادة من ملف</label>
+      <input type="file" id="import-file" accept="application/json,.json,text/plain" hidden></div></details>
   </section>
   <section class="card" style="display:grid;gap:12px">
     <h2>مسح كل البيانات</h2>
@@ -1338,18 +1342,40 @@ document.addEventListener("click", async ev => {
     case "export": shareOrDownload(new Blob([JSON.stringify(S, null, 1)], { type: "application/json" }), `gadwal-backup-${keyOfDate(today())}.json`, "نسخة احتياطية"); break;
     case "copy-backup": copyText(JSON.stringify(S), "تم نسخ النسخة الاحتياطية"); break;
     case "import-text": importData($("#import-text").value); break;
+    case "paste-restore": pasteRestore(); break;
     case "reset": {
       if (!(await confirmBox("سيتم حذف كل الشيفتات والإعدادات من هذا الهاتف.", "احذف الكل"))) { render(); break; }
       S = defaultState(); S.welcomed = true; save(); applyTheme(); go("settings"); toast("تم مسح كل البيانات"); break;
     }
   }
 });
-function importData(text) {
-  try {
-    const o = JSON.parse(text);
-    if (!o || !Array.isArray(o.hospitals)) throw new Error("bad");
-    S = normalize(o); S.sample = false; S.welcomed = true; save(); applyTheme(); render(); toast("تمت استعادة البيانات");
-  } catch (e) { toast("هذا الملف ليس نسخة احتياطية صحيحة"); }
+function parseBackup(text) {
+  const t = String(text || "").trim();
+  const a = t.indexOf("{"), b = t.lastIndexOf("}");
+  if (a < 0 || b <= a) return null;
+  try { const o = JSON.parse(t.slice(a, b + 1)); return o && Array.isArray(o.hospitals) && o.hospitals.length ? o : null; } catch (e) { return null; }
+}
+async function importData(text) {
+  const o = parseBackup(text);
+  if (!o) { toast(String(text || "").trim() ? "هذا النص ليس نسخة احتياطية صحيحة. انسخ النسخة كاملة ثم حاول مرة أخرى" : "لا يوجد نص منسوخ. انسخ النسخة الاحتياطية أولًا"); return; }
+  const days = Object.keys(o.entries || {}).length, offs = Object.keys(o.off || {}).length;
+  const names = o.hospitals.map(h => h.name).join(" و");
+  const hasData = Object.keys(S.entries).length && !S.sample;
+  const ok = await confirmBox(`النسخة فيها: ${names}، و${N(days)} يوم عمل، و${N(offs)} يوم إجازة.${hasData ? " سيتم استبدال الجدول الحالي بها." : ""}`, "استعادة");
+  if (!ok) { render(); return; }
+  S = normalize(o); S.sample = false; S.welcomed = true; save(); applyTheme(); go("today");
+  toast("تمت استعادة بياناتك ✅");
+}
+async function pasteRestore() {
+  let text = "";
+  try { text = await navigator.clipboard.readText(); } catch (e) { text = ""; }
+  if (!text) {
+    const d = $("#restore-more"); if (d) d.open = true;
+    const ta = $("#import-text"); if (ta) { ta.focus(); ta.scrollIntoView({ block: "center" }); }
+    toast("المس الخانة مطولًا، واختر «لصق»");
+    return;
+  }
+  importData(text);
 }
 document.addEventListener("change", ev => {
   const t = ev.target;
@@ -1360,6 +1386,9 @@ document.addEventListener("change", ev => {
   if (t.id === "n-evening-at" && t.value) { S.notify.eveningAt = t.value; save(); return; }
   if (t.dataset.time) { const [h, s, f] = t.dataset.time.split("|"); if (t.value) { hosp(h).times[s][f] = t.value; save(); } return; }
   if (t.dataset.rate) { const [h, s] = t.dataset.rate.split("|"); hosp(h).rates[s] = Math.max(0, Number(t.value) || 0); save(); return; }
+});
+document.addEventListener("paste", ev => {
+  if (ev.target && ev.target.id === "import-text") setTimeout(() => { if (parseBackup(ev.target.value)) importData(ev.target.value); }, 50);
 });
 document.addEventListener("input", ev => {
   const t = ev.target;
