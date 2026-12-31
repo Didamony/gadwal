@@ -1377,7 +1377,14 @@ UI.paint.h = S.hospitals[0].id;
 render();
 if (!S.welcomed) openWelcome();
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-  navigator.serviceWorker.register("sw.js").then(() => syncReminders()).catch(() => {});
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloading = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController && !reloading) { reloading = true; location.reload(); } });
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
+    syncReminders();
+    reg.update().catch(() => {});
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
+  }).catch(() => {});
   navigator.serviceWorker.addEventListener && navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.type === "fired") { const f = getFired(); e.data.ids.forEach(id => f.includes(id) || f.push(id)); setFired(f); } });
 }
 checkReminders(); scheduleNext();
