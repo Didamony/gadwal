@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>جدول شيفتاتي</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#0a7c6e" id="theme-color">
-<meta name="description" content="جدول مواعيد الشغل في أكتر من مستشفى: نهار وليل و24 ساعة، مع إحصائيات الشهر وتنبيهات.">
+<meta name="theme-color" content="#0a8796" id="theme-color">
+<meta name="description" content="جدول مواعيد العمل في أكثر من مستشفى: نهار وليل و24 ساعة، مع إحصائيات الشهر وتنبيهات.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
@@ -21,27 +21,27 @@
 <style>
 /* Layout: phone-first duty roster. Today = a big card painted in the hospital's own colour; month grid with solid shift chips; floating tab bar. */
 :root {
-  --bg: #edf3f1;
-  --bg-glow: #d9ece7;
+  --bg: #edf3f8;
+  --bg-glow: #d3ecf4;
   --surface: #ffffff;
-  --surface-2: #f3f7f6;
-  --ink: #0f1f1c;
-  --muted: #5a6b67;
-  --line: #dbe5e2;
-  --accent: #0a7c6e;
+  --surface-2: #f1f6fa;
+  --ink: #0b1d2e;
+  --muted: #55697c;
+  --line: #d8e3ec;
+  --accent: #0a8796;
   --accent-2: #ff6b57;
   --accent-ink: #ffffff;
   --warn: #9a5208;
   --warn-bg: #fff1df;
   --danger: #c0281b;
   --danger-bg: #ffe9e6;
-  --rest-a: #6b8a85;
-  --rest-b: #3f5652;
+  --rest-a: #5a7593;
+  --rest-b: #1f3552;
   --mix: #000000;
   --mix-amt: 22%;
   --tint-amt: 14%;
-  --shadow: 0 1px 2px rgb(15 40 35 / 6%), 0 8px 28px rgb(15 40 35 / 8%);
-  --shadow-lg: 0 10px 40px rgb(15 40 35 / 18%);
+  --shadow: 0 1px 2px rgb(11 29 46 / 6%), 0 8px 28px rgb(11 29 46 / 9%);
+  --shadow-lg: 0 10px 40px rgb(11 29 46 / 20%);
   --font-display: "Readex Pro", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
   --font-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
   --r: 18px;
@@ -49,18 +49,18 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0a1214; --bg-glow: #0f2623; --surface: #121d20; --surface-2: #192629; --ink: #e9f3f1; --muted: #93a6a2;
-    --line: #26363a; --accent: #3ccfb6; --accent-2: #ff8a78; --accent-ink: #04221d; --warn: #f4ad62; --warn-bg: #302112;
-    --danger: #ff8d80; --danger-bg: #3a1714; --rest-a: #3a4e4b; --rest-b: #1d2a29; --mix: #ffffff; --mix-amt: 48%; --tint-amt: 22%;
-    --shadow: 0 1px 2px rgb(0 0 0 / 40%); --shadow-lg: 0 10px 40px rgb(0 0 0 / 55%);
+    --bg: #08142a; --bg-glow: #0d2a4a; --surface: #0f2039; --surface-2: #152a49; --ink: #e8f1f9; --muted: #8ea5bf;
+    --line: #213a5c; --accent: #2fdccf; --accent-2: #ff8f73; --accent-ink: #032029; --warn: #f4ad62; --warn-bg: #2c2214;
+    --danger: #ff8d80; --danger-bg: #3a1a22; --rest-a: #2b4870; --rest-b: #10243f; --mix: #ffffff; --mix-amt: 48%; --tint-amt: 22%;
+    --shadow: 0 1px 2px rgb(0 0 0 / 35%); --shadow-lg: 0 10px 40px rgb(0 8 20 / 60%);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0a1214; --bg-glow: #0f2623; --surface: #121d20; --surface-2: #192629; --ink: #e9f3f1; --muted: #93a6a2;
-  --line: #26363a; --accent: #3ccfb6; --accent-2: #ff8a78; --accent-ink: #04221d; --warn: #f4ad62; --warn-bg: #302112;
-  --danger: #ff8d80; --danger-bg: #3a1714; --rest-a: #3a4e4b; --rest-b: #1d2a29; --mix: #ffffff; --mix-amt: 48%; --tint-amt: 22%;
-  --shadow: 0 1px 2px rgb(0 0 0 / 40%); --shadow-lg: 0 10px 40px rgb(0 0 0 / 55%);
+  --bg: #08142a; --bg-glow: #0d2a4a; --surface: #0f2039; --surface-2: #152a49; --ink: #e8f1f9; --muted: #8ea5bf;
+  --line: #213a5c; --accent: #2fdccf; --accent-2: #ff8f73; --accent-ink: #032029; --warn: #f4ad62; --warn-bg: #2c2214;
+  --danger: #ff8d80; --danger-bg: #3a1a22; --rest-a: #2b4870; --rest-b: #10243f; --mix: #ffffff; --mix-amt: 48%; --tint-amt: 22%;
+  --shadow: 0 1px 2px rgb(0 0 0 / 35%); --shadow-lg: 0 10px 40px rgb(0 8 20 / 60%);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -89,7 +89,7 @@ svg { flex: none; }
 /* header */
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.brand-mark { width: 46px; height: 46px; border-radius: 13px; display: block; box-shadow: 0 6px 16px rgb(10 124 110 / 30%); flex: none; }
+.brand-mark { width: 46px; height: 46px; border-radius: 13px; display: block; box-shadow: 0 6px 16px rgb(10 120 150 / 30%); flex: none; }
 .brand-mark svg { width: 100%; height: 100%; display: block; }
 .brand h1 { font-size: 1.3rem; }
 .brand small { display: block; color: var(--muted); font-size: .84rem; font-family: var(--font-body); font-weight: 500; }
@@ -292,7 +292,7 @@ details.more > div { margin-top: 12px; display: grid; gap: 12px; }
 .install-card { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 18px; min-width: 0;
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), var(--surface) 70%);
   border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); box-shadow: var(--shadow); }
-.ic-logo { width: 50px; height: 50px; border-radius: 13px; overflow: hidden; flex: none; box-shadow: 0 4px 12px rgb(10 124 110 / 25%); }
+.ic-logo { width: 50px; height: 50px; border-radius: 13px; overflow: hidden; flex: none; box-shadow: 0 4px 12px rgb(10 120 150 / 25%); }
 .ic-logo svg { width: 100%; height: 100%; display: block; }
 .ic-text { flex: 1; min-width: 0; line-height: 1.4; }
 .ic-text b { display: block; font-family: var(--font-display); font-size: 1rem; }
@@ -322,7 +322,7 @@ details.more > div { margin-top: 12px; display: grid; gap: 12px; }
 .tab[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
 
 /* sheet / modal */
-.overlay { position: fixed; inset: 0; z-index: 40; background: rgb(5 15 13 / 45%); display: flex; align-items: flex-end; justify-content: center; animation: fade .15s ease-out; }
+.overlay { position: fixed; inset: 0; z-index: 40; background: rgb(4 12 26 / 50%); display: flex; align-items: flex-end; justify-content: center; animation: fade .15s ease-out; }
 .sheet { background: var(--surface); width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; border-radius: 24px 24px 0 0; box-shadow: var(--shadow-lg);
   padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 14px; animation: rise .2s ease-out; }
 .sheet::before { content: ""; justify-self: center; width: 42px; height: 5px; border-radius: 999px; background: var(--line); }
@@ -364,7 +364,7 @@ const FIRED_KEY = "gadwal.fired";
 const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const WEEKDAYS = ["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const WD_SHORT = ["أحد","إثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
-const COLORS = { teal:"#0d9488", coral:"#e8505b", indigo:"#5b5bd6", amber:"#d97706", sky:"#0284c7", green:"#16a34a", violet:"#9333ea", pink:"#db2777" };
+const COLORS = { teal:"#0b9aa3", coral:"#e8505b", indigo:"#5b5bd6", amber:"#d97706", sky:"#1f6feb", green:"#16a34a", violet:"#9333ea", pink:"#db2777" };
 const SHIFT_KEYS = ["day","night","full"];
 const SHIFT_NAME = { day:"نهار", night:"ليل", full:"24 ساعة" };
 const SHIFT_SHORT = { day:"نهار", night:"ليل", full:"24" };
@@ -399,7 +399,7 @@ const ICONS = {
   dots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
   compass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>',
   download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
-  logo:'<svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19c3ad"/><stop offset=".55" stop-color="#0a8a7a"/><stop offset="1" stop-color="#064f47"/></linearGradient><linearGradient id="day" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc24b"/><stop offset="1" stop-color="#ff6b57"/></linearGradient><linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5bd6"/><stop offset="1" stop-color="#26246b"/></linearGradient><linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9f6f3"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#032b26" flood-opacity=".35"/></filter><clipPath id="tileclip"><rect width="512" height="512" rx="116"/></clipPath><clipPath id="disc"><circle cx="256" cy="300" r="98"/></clipPath></defs><g id="tile"><rect width="512" height="512" rx="116" fill="url(#bg)"/><circle cx="96" cy="60" r="220" fill="#ffffff" opacity=".08" clip-path="url(#tileclip)"/></g><g id="mark"><rect x="92" y="118" width="328" height="318" rx="66" fill="url(#paper)" filter="url(#sh)"/><path d="M92 184a66 66 0 0 1 66-66h196a66 66 0 0 1 66 66v8H92z" fill="#d3f1eb"/><rect x="170" y="84" width="34" height="80" rx="17" fill="#064f47"/><rect x="308" y="84" width="34" height="80" rx="17" fill="#064f47"/><g clip-path="url(#disc)"><rect x="150" y="196" width="212" height="212" fill="url(#night)"/><path d="M150 196h212L150 408z" fill="url(#day)"/><circle cx="318" cy="352" r="6" fill="#ffffff" opacity=".9"/><circle cx="336" cy="320" r="3.5" fill="#ffffff" opacity=".75"/><circle cx="296" cy="374" r="3" fill="#ffffff" opacity=".6"/></g><path d="M232 238h48a6 6 0 0 1 6 6v32h32a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6h-32v32a6 6 0 0 1-6 6h-48a6 6 0 0 1-6-6v-32h-32a6 6 0 0 1-6-6v-36a6 6 0 0 1 6-6h32v-32a6 6 0 0 1 6-6z" fill="#ffffff"/></g></svg>',
+  logo:'<svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fe0d4"/><stop offset=".55" stop-color="#0d8fae"/><stop offset="1" stop-color="#0b2a4a"/></linearGradient><linearGradient id="day" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc24b"/><stop offset="1" stop-color="#ff6b57"/></linearGradient><linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5bd6"/><stop offset="1" stop-color="#26246b"/></linearGradient><linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e8f3f9"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#04172b" flood-opacity=".35"/></filter><clipPath id="tileclip"><rect width="512" height="512" rx="116"/></clipPath><clipPath id="disc"><circle cx="256" cy="300" r="98"/></clipPath></defs><g id="tile"><rect width="512" height="512" rx="116" fill="url(#bg)"/><circle cx="96" cy="60" r="220" fill="#ffffff" opacity=".08" clip-path="url(#tileclip)"/></g><g id="mark"><rect x="92" y="118" width="328" height="318" rx="66" fill="url(#paper)" filter="url(#sh)"/><path d="M92 184a66 66 0 0 1 66-66h196a66 66 0 0 1 66 66v8H92z" fill="#d3edf6"/><rect x="170" y="84" width="34" height="80" rx="17" fill="#0b2a4a"/><rect x="308" y="84" width="34" height="80" rx="17" fill="#0b2a4a"/><g clip-path="url(#disc)"><rect x="150" y="196" width="212" height="212" fill="url(#night)"/><path d="M150 196h212L150 408z" fill="url(#day)"/><circle cx="318" cy="352" r="6" fill="#ffffff" opacity=".9"/><circle cx="336" cy="320" r="3.5" fill="#ffffff" opacity=".75"/><circle cx="296" cy="374" r="3" fill="#ffffff" opacity=".6"/></g><path d="M232 238h48a6 6 0 0 1 6 6v32h32a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6h-32v32a6 6 0 0 1-6 6h-48a6 6 0 0 1-6-6v-32h-32a6 6 0 0 1-6-6v-36a6 6 0 0 1 6-6h32v-32a6 6 0 0 1 6-6z" fill="#ffffff"/></g></svg>',
   brand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M12 12.5v5M9.5 15h5"/></svg>'
 };
 
@@ -410,7 +410,7 @@ function defaultState() {
     v: 2,
     hospitals: [
       { id:"h1", name:"المستشفى الأولى", color:"teal", times: defaultTimes(), rates:{day:0,night:0,full:0} },
-      { id:"h2", name:"المستشفى التانية", color:"coral", times: defaultTimes(), rates:{day:0,night:0,full:0} }
+      { id:"h2", name:"المستشفى الثانية", color:"sky", times: defaultTimes(), rates:{day:0,night:0,full:0} }
     ],
     entries: {}, off: {}, notes: {},
     digits: "arab", currency: "جنيه", sample: false, welcomed: false, theme: "system",
@@ -489,8 +489,8 @@ function shiftSpan(h, s) {
 }
 function shiftTimesLabel(h, s) {
   const t = h.times[s];
-  if (s === "full") return `من ${fmtTime(t.start)} لـ ${fmtTime(t.start)} تاني يوم`;
-  return `من ${fmtTime(t.start)} لـ ${fmtTime(t.end)}`;
+  if (s === "full") return `من ${fmtTime(t.start)} إلى ${fmtTime(t.start)} اليوم التالي`;
+  return `من ${fmtTime(t.start)} إلى ${fmtTime(t.end)}`;
 }
 function interval(dateKey, e) {
   const h = hosp(e.h); if (!h) return null;
@@ -579,7 +579,7 @@ function seedSample() {
   const dim = daysInMonth(y, m);
   Object.entries(plan).forEach(([d, list]) => { if (+d <= dim) S.entries[keyOf(y, m, +d)] = list.map(([h, s]) => ({ h, s })); });
   [5, 19].forEach(d => { if (d <= dim) S.off[keyOf(y, m, d)] = true; });
-  S.notes[keyOf(y, m, Math.min(6, dim))] = "بدّلت النهار مع زميلة";
+  S.notes[keyOf(y, m, Math.min(6, dim))] = "تبديل شيفت النهار مع زميلة";
   S.sample = true;
 }
 
@@ -588,7 +588,7 @@ function applyTheme() {
   const r = document.documentElement;
   if (S.theme === "system") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", S.theme);
   const dark = S.theme === "dark" || (S.theme === "system" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
-  const mc = document.getElementById("theme-color"); if (mc) mc.setAttribute("content", dark ? "#0a1214" : "#edf3f1");
+  const mc = document.getElementById("theme-color"); if (mc) mc.setAttribute("content", dark ? "#08142a" : "#edf3f8");
 }
 const THEME_ICON = { system: "auto", light: "sun", dark: "moon" };
 const THEME_NAME = { system: "تلقائي", light: "فاتح", dark: "غامق" };
@@ -606,7 +606,7 @@ function topbar(sub) {
     <div class="head-actions">
       <button class="icon-btn" data-act="cycle-theme" aria-label="الوضع: ${THEME_NAME[S.theme]}" title="الوضع: ${THEME_NAME[S.theme]}">${ICONS[THEME_ICON[S.theme]]}</button>
     </div>
-  </header>${installCard()}${S.sample ? `<div class="banner"><span>دي بيانات مثال علشان تشوف شكل التطبيق.</span><button class="btn small" data-act="clear-sample">امسح المثال وابدأ جدولي</button></div>` : ""}${!saveOk ? `<div class="banner">المتصفح مش بيحفظ البيانات هنا (ممكن تكون في التصفح الخفي). اعمل نسخة احتياطية من الإعدادات.</div>` : ""}`;
+  </header>${installCard()}${S.sample ? `<div class="banner"><span>هذه بيانات تجريبية لتتعرف على شكل التطبيق.</span><button class="btn small" data-act="clear-sample">احذف المثال وابدأ جدولي</button></div>` : ""}${!saveOk ? `<div class="banner">المتصفح لا يحفظ البيانات هنا (ربما تستخدم التصفح الخاص). احفظ نسخة احتياطية من الإعدادات.</div>` : ""}`;
 }
 
 function currentOrNext() {
@@ -616,7 +616,7 @@ function currentOrNext() {
 }
 function relDays(dt) {
   const diff = Math.round((dayOf(dt) - today()) / 86400000);
-  if (diff === 0) return "النهارده"; if (diff === 1) return "بكرة"; if (diff === 2) return "بعد بكرة";
+  if (diff === 0) return "اليوم"; if (diff === 1) return "غدًا"; if (diff === 2) return "بعد غد";
   return `بعد ${N(diff)} أيام`;
 }
 
@@ -630,21 +630,21 @@ function heroCard(k, label) {
     inner = es.map((e, i) => {
       const h = hosp(e.h), iv = interval(k, e);
       let status = "";
-      if (iv.start <= now && iv.end > now) status = ` · شغال دلوقتي، باقي ${inHours(iv.end - now)}`;
+      if (iv.start <= now && iv.end > now) status = ` · جارٍ الآن، يتبقى ${inHours(iv.end - now)}`;
       else if (iv.start > now && iv.start - now < 36 * 3600000) status = ` · يبدأ بعد ${inHours(iv.start - now)}`;
-      else if (iv.end <= now) status = " · خلص";
+      else if (iv.end <= now) status = " · انتهى";
       return `${i ? '<div class="hero-sep"></div>' : ""}<div class="hero-line"><div class="hero-ico">${ICONS[e.s]}</div><div><div class="hero-what">${SHIFT_NAME[e.s]}</div><div class="hero-where">في ${esc(h.name)}</div><div class="hero-when">${shiftTimesLabel(h, e.s)}${status}</div></div></div>`;
     }).join("");
   } else {
     cls += " rest";
     const off = S.off[k];
-    inner = `<div class="hero-line"><div class="hero-ico">${ICONS[off ? "off" : "rest"]}</div><div><div class="hero-what">${off ? "إجازة" : "راحة"}</div><div class="hero-where">${off ? "يوم إجازة، استمتع بيه" : "مفيش شيفتات في اليوم ده"}</div></div></div>`;
+    inner = `<div class="hero-line"><div class="hero-ico">${ICONS[off ? "off" : "rest"]}</div><div><div class="hero-what">${off ? "إجازة" : "راحة"}</div><div class="hero-where">${off ? "يوم إجازة، استمتع به" : "لا توجد شيفتات في هذا اليوم"}</div></div></div>`;
   }
   const deco = es.length ? ICONS[es[0].s] : ICONS.rest;
   return `<section class="${cls}" style="${style}"><div class="deco">${deco}</div>
     <div class="hero-top"><span class="hero-tag">${label}</span><span class="hero-date">${fmtDayLong(dt)}</span></div>
     ${inner}
-    <div class="hero-foot">${S.notes[k] ? `<span class="hero-chip">📝 ${esc(S.notes[k])}</span>` : "<span></span>"}<button class="btn small" data-act="open-day" data-k="${k}">عدّل اليوم</button></div>
+    <div class="hero-foot">${S.notes[k] ? `<span class="hero-chip">📝 ${esc(S.notes[k])}</span>` : "<span></span>"}<button class="btn small" data-act="open-day" data-k="${k}">تعديل اليوم</button></div>
   </section>`;
 }
 
@@ -653,11 +653,11 @@ function viewToday() {
   const { cur, nxt } = currentOrNext();
   let nextLine = "";
   if (!cur && nxt && keyOfDate(dayOf(nxt.start)) !== k && keyOfDate(dayOf(nxt.start)) !== tk) {
-    nextLine = `<div class="banner info"><span>الشيفت الجاي: <b>${SHIFT_NAME[nxt.e.s]} في ${esc(nxt.h.name)}</b> ${relDays(nxt.start)} (${fmtDayShort(nxt.start)})</span></div>`;
+    nextLine = `<div class="banner info"><span>الشيفت القادم: <b>${SHIFT_NAME[nxt.e.s]} في ${esc(nxt.h.name)}</b> ${relDays(nxt.start)} (${fmtDayShort(nxt.start)})</span></div>`;
   }
   const flags = dayFlags(k);
-  const fl = flags.overlap ? `<div class="list-item bad">في شيفتين متداخلين في نفس الوقت النهارده. راجع اليوم ده.</div>` : flags.chained ? `<div class="list-item warn">النهارده شغلك مطبق: شيفت ورا شيفت من غير راحة.</div>` : "";
-  const notifBanner = !S.notify.on && !S.sample ? `<div class="banner info"><span>${ICONS.bell.replace("<svg", '<svg width="18" height="18" style="vertical-align:-4px"')} فعّل الإشعارات علشان يفكرك قبل كل شيفت.</span><button class="btn small" data-nav="settings" data-focus="notif">فعّلها</button></div>` : "";
+  const fl = flags.overlap ? `<div class="list-item bad">يوجد شيفتان متداخلان في الوقت نفسه اليوم. راجع هذا اليوم.</div>` : flags.chained ? `<div class="list-item warn">عملك اليوم متواصل: شيفت بعد شيفت دون راحة.</div>` : "";
+  const notifBanner = !S.notify.on && !S.sample ? `<div class="banner info"><span>${ICONS.bell.replace("<svg", '<svg width="18" height="18" style="vertical-align:-4px"')} فعّل الإشعارات ليذكّرك التطبيق قبل كل شيفت.</span><button class="btn small" data-nav="settings" data-focus="notif">تفعيل</button></div>` : "";
 
   let rows = "";
   for (let i = 2; i <= 8; i++) {
@@ -671,18 +671,18 @@ function viewToday() {
 
   app.innerHTML = topbar(`${greeting()} · ${MONTHS[t.getMonth()]} ${N(t.getFullYear())}`) + `
   ${notifBanner}
-  ${heroCard(k, "النهارده")}
+  ${heroCard(k, "اليوم")}
   ${fl}
-  ${heroCard(tk, "بكرة")}
+  ${heroCard(tk, "غدًا")}
   ${nextLine}
   <section class="card">
-    <div class="section-title"><h2>الأيام الجاية</h2><span class="hint">دوس على أي يوم تعدّله</span></div>
+    <div class="section-title"><h2>الأيام القادمة</h2><span class="hint">اضغط على أي يوم لتعديله</span></div>
     <div class="week">${rows}</div>
   </section>
   <section class="card">
     <div class="section-title"><h2>${MONTHS[t.getMonth()]} باختصار</h2><button class="btn small" data-nav="stats">كل التفاصيل</button></div>
     <div class="tiles">
-      <div class="tile accent"><b class="num">${N(st.workDays.size)}</b><span>يوم شغل</span></div>
+      <div class="tile accent"><b class="num">${N(st.workDays.size)}</b><span>يوم عمل</span></div>
       <div class="tile"><b class="num">${N(st.hours)}</b><span>ساعة</span></div>
       <div class="tile"><b class="num">${N(st.both.length)}</b><span>يوم في المستشفيين</span></div>
       <div class="tile"><b class="num">${N(st.offDays.length)}</b><span>إجازة</span></div>
@@ -693,9 +693,9 @@ function viewToday() {
 
 function monthBar() {
   return `<div class="monthbar">
-    <button class="icon-btn" data-act="prev-month" aria-label="الشهر اللي فات">${ICONS.prev}</button>
+    <button class="icon-btn" data-act="prev-month" aria-label="الشهر السابق">${ICONS.prev}</button>
     <h2>${MONTHS[UI.m]} ${N(UI.y)}<small>${N(daysInMonth(UI.y, UI.m))} يوم</small></h2>
-    <button class="icon-btn" data-act="next-month" aria-label="الشهر الجاي">${ICONS.next}</button>
+    <button class="icon-btn" data-act="next-month" aria-label="الشهر التالي">${ICONS.next}</button>
   </div>`;
 }
 
@@ -711,7 +711,7 @@ function paintPanel() {
       <button class="pal-btn" aria-pressed="${P.tool === "off"}" data-act="paint-pick" data-t="off">${ICONS.off} إجازة</button>
       <button class="pal-btn" aria-pressed="${P.tool === "erase"}" data-act="paint-pick" data-t="erase">${ICONS.erase} مسح اليوم</button>
     </div>
-    <div class="paint-hint">${ICONS.hand.replace("<svg", '<svg width="16" height="16"')} دوس على الأيام علشان تحط ${sel}. دوسة تانية تشيله.</div>
+    <div class="paint-hint">${ICONS.hand.replace("<svg", '<svg width="16" height="16"')} اضغط على الأيام لإضافة ${sel}. والضغطة الثانية تحذفه.</div>
   </div>`;
 }
 
@@ -744,7 +744,7 @@ function viewMonth() {
       <button aria-pressed="${!P.on}" data-act="mode" data-on="0">${ICONS.hand} عرض وتعديل يوم</button>
       <button aria-pressed="${P.on}" data-act="mode" data-on="1">${ICONS.brush} تعبئة سريعة</button>
     </div>
-    ${P.on ? paintPanel() : `<div class="paint-hint">${ICONS.hand.replace("<svg", '<svg width="16" height="16"')} دوس على أي يوم تشوفه وتعدّله. لملء أيام كتير مرة واحدة اختار <b>تعبئة سريعة</b>.</div>`}
+    ${P.on ? paintPanel() : `<div class="paint-hint">${ICONS.hand.replace("<svg", '<svg width="16" height="16"')} اضغط على أي يوم لعرضه وتعديله. ولملء أيام كثيرة مرة واحدة اختر <b>تعبئة سريعة</b>.</div>`}
   </section>
   <section class="card">
     <div class="cal">${cells}</div>
@@ -753,18 +753,18 @@ function viewMonth() {
   <section class="card">
     <div class="section-title"><h2>أدوات الشهر</h2></div>
     <div class="btn-grid">
-      <button class="btn" data-act="copy-prev">${ICONS.copy} انسخ الشهر اللي فات</button>
-      <button class="btn" data-act="copy-text">${ICONS.text} انسخ الجدول كنص</button>
-      <button class="btn" data-act="save-image">${ICONS.image} احفظه صورة</button>
-      <button class="btn" data-act="export-ics">${ICONS.cal} ضيفه لتقويم الموبايل</button>
+      <button class="btn" data-act="copy-prev">${ICONS.copy} نسخ الشهر السابق</button>
+      <button class="btn" data-act="copy-text">${ICONS.text} نسخ الجدول كنص</button>
+      <button class="btn" data-act="save-image">${ICONS.image} حفظ كصورة</button>
+      <button class="btn" data-act="export-ics">${ICONS.cal} إضافة إلى تقويم الهاتف</button>
     </div>
-    <div class="row" style="margin-top:8px"><button class="btn small danger" data-act="clear-month">${ICONS.erase} امسح الشهر</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn small danger" data-act="clear-month">${ICONS.erase} مسح الشهر</button></div>
   </section>`;
 }
 
-function dayChips(list) { return list.length ? `<div class="daychips">${list.map(d => `<span class="daychip num">${N(d)}</span>`).join("")}</div>` : `<span class="muted" style="padding-top:8px">مفيش</span>`; }
+function dayChips(list) { return list.length ? `<div class="daychips">${list.map(d => `<span class="daychip num">${N(d)}</span>`).join("")}</div>` : `<span class="muted" style="padding-top:8px">لا يوجد</span>`; }
 function pairLine(p, cls, joiner) {
-  return `<div class="list-item ${cls || ""}"><span class="d">${fmtDayShort(p.a.start)}</span><span>${SHIFT_NAME[p.a.e.s]} في ${esc(p.a.h.name)} ${joiner || "← وبعده على طول"} ${SHIFT_NAME[p.b.e.s]} في ${esc(p.b.h.name)}${p.gap ? ` (راحة ${N(p.gap)} ساعة بس)` : ""}</span></div>`;
+  return `<div class="list-item ${cls || ""}"><span class="d">${fmtDayShort(p.a.start)}</span><span>${SHIFT_NAME[p.a.e.s]} في ${esc(p.a.h.name)} ${joiner || "← وبعده مباشرة"} ${SHIFT_NAME[p.b.e.s]} في ${esc(p.b.h.name)}${p.gap ? ` (راحة ${N(p.gap)} ساعة فقط)` : ""}</span></div>`;
 }
 
 function viewStats() {
@@ -781,11 +781,11 @@ function viewStats() {
       <div class="hosp-body">${rows}${pay ? `<div class="meta-line">${pay}</div>` : ""}</div>
     </section>`;
   }).join("");
-  const both = st.both.length ? st.both.map(b => `<div class="list-item"><span class="d">${fmtDayShort(parseKey(b.k))}</span><span class="pills">${b.es.map(e => { const h = hosp(e.h); return `<span class="pill hc-solid" style="${hcStyle(h)}">${ICONS[e.s]} ${SHIFT_SHORT[e.s]} · ${esc(h.name)}</span>`; }).join("")}</span></div>`).join("") : `<div class="empty-state">مفيش أيام فيها المستشفيين مع بعض الشهر ده.</div>`;
-  const chained = st.an.chained.length ? st.an.chained.map(p => pairLine(p)).join("") : `<div class="empty-state">مفيش شيفتات مطبقة الشهر ده.</div>`;
+  const both = st.both.length ? st.both.map(b => `<div class="list-item"><span class="d">${fmtDayShort(parseKey(b.k))}</span><span class="pills">${b.es.map(e => { const h = hosp(e.h); return `<span class="pill hc-solid" style="${hcStyle(h)}">${ICONS[e.s]} ${SHIFT_SHORT[e.s]} · ${esc(h.name)}</span>`; }).join("")}</span></div>`).join("") : `<div class="empty-state">لا توجد أيام عملت فيها في المستشفيين معًا هذا الشهر.</div>`;
+  const chained = st.an.chained.length ? st.an.chained.map(p => pairLine(p)).join("") : `<div class="empty-state">لا توجد شيفتات متواصلة هذا الشهر.</div>`;
   const warns = [
     ...st.an.overlaps.map(p => pairLine(p, "bad", "متداخل مع")),
-    ...st.an.longBlocks.map(b => `<div class="list-item bad"><span class="d">${fmtDayShort(b.items[0].start)}</span><span>شغل متواصل ${N(b.hours)} ساعة من غير راحة (${b.items.map(i => SHIFT_SHORT[i.e.s]).join(" + ")})</span></div>`),
+    ...st.an.longBlocks.map(b => `<div class="list-item bad"><span class="d">${fmtDayShort(b.items[0].start)}</span><span>عمل متواصل ${N(b.hours)} ساعة دون راحة (${b.items.map(i => SHIFT_SHORT[i.e.s]).join(" + ")})</span></div>`),
     ...st.an.shortRest.map(p => pairLine(p, "warn", "← وبعده"))
   ].join("");
   const lastTile = st.pay ? `<div class="tile"><b class="num">${N(st.pay)}</b><span>${esc(S.currency)} تقريبًا</span></div>` : `<div class="tile"><b class="num">${N(st.free)}</b><span>يوم راحة</span></div>`;
@@ -794,8 +794,8 @@ function viewStats() {
   <section class="card">${monthBar()}</section>
   <section class="card">
     <div class="tiles">
-      <div class="tile accent"><b class="num">${N(st.workDays.size)}</b><span>يوم شغل من ${N(st.dim)}</span></div>
-      <div class="tile"><b class="num">${N(st.hours)}</b><span>ساعة شغل</span></div>
+      <div class="tile accent"><b class="num">${N(st.workDays.size)}</b><span>يوم عمل من ${N(st.dim)}</span></div>
+      <div class="tile"><b class="num">${N(st.hours)}</b><span>ساعة عمل</span></div>
       <div class="tile"><b class="num">${N(st.offDays.length)}</b><span>إجازة</span></div>
       ${lastTile}
     </div>
@@ -808,10 +808,10 @@ function viewStats() {
     <div class="list">${both}</div>
   </section>
   <section class="card">
-    <div class="section-title"><h2>شيفتات مطبقة</h2><span class="hint">شيفت بيبدأ أول ما اللي قبله يخلص</span></div>
+    <div class="section-title"><h2>شيفتات متواصلة</h2><span class="hint">شيفت يبدأ فور انتهاء الذي قبله</span></div>
     <div class="list">${chained}</div>
   </section>
-  ${warns ? `<section class="card"><div class="section-title"><h2>تنبيهات</h2><span class="hint">تداخل أو شغل طويل أو راحة قليلة</span></div><div class="list">${warns}</div></section>` : ""}
+  ${warns ? `<section class="card"><div class="section-title"><h2>تنبيهات</h2><span class="hint">تداخل أو عمل طويل أو راحة قصيرة</span></div><div class="list">${warns}</div></section>` : ""}
   ${st.offDays.length ? `<section class="card"><div class="section-title"><h2>أيام الإجازة</h2></div>${dayChips(st.offDays)}</section>` : ""}`;
 }
 
@@ -820,10 +820,10 @@ const notifSupported = () => "Notification" in window;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const isStandalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
 function notifStatus() {
-  if (!notifSupported()) return { cls: "", text: isIOS() && !isStandalone() ? "على الآيفون لازم تضيف التطبيق للشاشة الرئيسية الأول وتفتحه من الأيقونة" : "المتصفح ده مش بيدعم الإشعارات" };
-  if (Notification.permission === "denied") return { cls: "blocked", text: "الإشعارات مقفولة من إعدادات الموبايل للتطبيق ده" };
-  if (S.notify.on && Notification.permission === "granted") return { cls: "on", text: "الإشعارات شغالة" };
-  return { cls: "", text: "الإشعارات مقفولة" };
+  if (!notifSupported()) return { cls: "", text: isIOS() && !isStandalone() ? "على الآيفون يجب أولًا إضافة التطبيق إلى الشاشة الرئيسية وفتحه من الأيقونة" : "هذا المتصفح لا يدعم الإشعارات" };
+  if (Notification.permission === "denied") return { cls: "blocked", text: "الإشعارات موقوفة لهذا التطبيق من إعدادات الهاتف" };
+  if (S.notify.on && Notification.permission === "granted") return { cls: "on", text: "الإشعارات مفعّلة" };
+  return { cls: "", text: "الإشعارات غير مفعّلة" };
 }
 function reminderList(daysAhead) {
   const out = [], now = new Date(), n = S.notify;
@@ -832,7 +832,7 @@ function reminderList(daysAhead) {
     if (iv.start <= now) return;
     const at = new Date(iv.start.getTime() - n.before * 3600000);
     out.push({ id: `b|${iv.key}|${iv.e.h}|${iv.e.s}`, at: at.getTime(), until: iv.start.getTime(),
-      title: `${SHIFT_NAME[iv.e.s]} في ${iv.h.name}`, body: `الشيفت بيبدأ ${relDays(iv.start)} الساعة ${fmtTime(hmOf(iv.start))}` });
+      title: `${SHIFT_NAME[iv.e.s]} في ${iv.h.name}`, body: `يبدأ الشيفت ${relDays(iv.start)} الساعة ${fmtTime(hmOf(iv.start))}` });
   });
   if (n.evening) {
     for (let i = -1; i < daysAhead; i++) {
@@ -842,7 +842,7 @@ function reminderList(daysAhead) {
       const at = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hh, mm);
       const firstStart = Math.min(...es.map(e => interval(nk, e).start.getTime()));
       if (at.getTime() >= firstStart) continue;
-      out.push({ id: `e|${nk}`, at: at.getTime(), until: firstStart, title: "بكرة عندك شغل",
+      out.push({ id: `e|${nk}`, at: at.getTime(), until: firstStart, title: "لديك عمل غدًا",
         body: es.map(e => `${SHIFT_NAME[e.s]} في ${hosp(e.h).name} (${fmtTime(e.s === "full" ? hosp(e.h).times.full.start : hosp(e.h).times[e.s].start)})`).join(" + ") });
     }
   }
@@ -889,7 +889,7 @@ async function enableNotifications() {
   if (!notifSupported()) { toast(notifStatus().text); render(); return; }
   let p = Notification.permission;
   if (p === "default") { try { p = await Notification.requestPermission(); } catch (e) { p = "denied"; } }
-  if (p !== "granted") { S.notify.on = false; save(); render(); toast("لازم توافق على الإشعارات علشان تشتغل"); return; }
+  if (p !== "granted") { S.notify.on = false; save(); render(); toast("يجب الموافقة على الإشعارات لتعمل"); return; }
   S.notify.on = true; save();
   try {
     const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.ready : null;
@@ -898,8 +898,8 @@ async function enableNotifications() {
       if (!st || st.state === "granted") await reg.periodicSync.register("gadwal-reminders", { minInterval: 4 * 3600000 }).catch(() => {});
     }
   } catch (e) {}
-  const ok = await showNote("الإشعارات اشتغلت ✅", `هفكرك قبل كل شيفت بـ ${N(S.notify.before)} ساعة${S.notify.evening ? " وبالليل بشيفتات بكرة" : ""}.`, "welcome");
-  render(); toast(ok ? "الإشعارات اشتغلت" : "اتفعلت، بس الموبايل منعها تظهر");
+  const ok = await showNote("تم تفعيل الإشعارات ✅", `سأذكّرك قبل كل شيفت بـ ${N(S.notify.before)} ساعة${S.notify.evening ? " وفي المساء بشيفتات الغد" : ""}.`, "welcome");
+  render(); toast(ok ? "تم تفعيل الإشعارات" : "تم التفعيل، لكن الهاتف منع ظهورها");
 }
 
 /* ---------- calendar (.ics) ---------- */
@@ -929,42 +929,42 @@ function viewSettings() {
     const sw = Object.keys(COLORS).map(c => `<button class="swatch" style="--hc:${COLORS[c]}" aria-pressed="${h.color === c}" aria-label="لون ${c}" data-act="set-color" data-h="${h.id}" data-c="${c}"></button>`).join("");
     const tb = s => `<div class="timebox"><span class="t">${ICONS[s]} ${SHIFT_NAME[s]}</span>
       <div class="grid2"><div class="field"><label for="t-${h.id}-${s}-s">يبدأ</label><input class="input" type="time" dir="ltr" id="t-${h.id}-${s}-s" value="${h.times[s].start}" data-time="${h.id}|${s}|start"></div>
-      ${s === "full" ? `<div class="field"><label>يخلص</label><div class="input muted" style="display:flex;align-items:center">تاني يوم</div></div>` : `<div class="field"><label for="t-${h.id}-${s}-e">يخلص</label><input class="input" type="time" dir="ltr" id="t-${h.id}-${s}-e" value="${h.times[s].end}" data-time="${h.id}|${s}|end"></div>`}</div></div>`;
+      ${s === "full" ? `<div class="field"><label>ينتهي</label><div class="input muted" style="display:flex;align-items:center">اليوم التالي</div></div>` : `<div class="field"><label for="t-${h.id}-${s}-e">ينتهي</label><input class="input" type="time" dir="ltr" id="t-${h.id}-${s}-e" value="${h.times[s].end}" data-time="${h.id}|${s}|end"></div>`}</div></div>`;
     return `<section class="card" style="${hcStyle(h)};display:grid;gap:14px">
       <div class="section-title" style="margin:0"><h2 class="hc-text" style="display:flex;gap:8px;align-items:center"><span class="hc-dot"></span>مستشفى ${N(i + 1)}</h2>${S.hospitals.length > 1 ? `<button class="btn small danger" data-act="del-hosp" data-h="${h.id}">احذف</button>` : ""}</div>
       <div class="field"><label for="n-${h.id}">اسم المستشفى</label><input class="input big-input" id="n-${h.id}" value="${esc(h.name)}" data-name="${h.id}" maxlength="40" placeholder="اكتب اسم المستشفى"></div>
       <div class="field"><label>اللون</label><div class="swatches">${sw}</div></div>
-      <details class="more"><summary>مواعيد الشيفتات <span class="muted" style="font-weight:500;font-size:.84rem;margin-inline-start:auto;margin-inline-end:8px">${fmtTime(h.times.day.start)} لـ ${fmtTime(h.times.day.end)}</span></summary>
+      <details class="more"><summary>مواعيد الشيفتات <span class="muted" style="font-weight:500;font-size:.84rem;margin-inline-start:auto;margin-inline-end:8px">${fmtTime(h.times.day.start)} إلى ${fmtTime(h.times.day.end)}</span></summary>
         <div><div class="times">${SHIFT_KEYS.map(tb).join("")}</div></div></details>
       <details class="more"><summary>سعر الشيفت (اختياري)</summary>
-        <div><p class="small-note">لو كتبت سعر كل شيفت، الإحصائيات هتحسبلك الفلوس التقريبية في الشهر.</p>
+        <div><p class="small-note">إذا أدخلت سعر كل شيفت، ستحسب الإحصائيات المبلغ التقريبي للشهر.</p>
         <div class="grid3">${SHIFT_KEYS.map(s => `<div class="field"><label for="r-${h.id}-${s}">${SHIFT_NAME[s]}</label><input class="input num" type="number" min="0" inputmode="decimal" id="r-${h.id}-${s}" value="${h.rates[s] || ""}" placeholder="٠" data-rate="${h.id}|${s}"></div>`).join("")}</div></div></details>
     </section>`;
   }).join("");
   const ns = notifStatus(), n = S.notify;
-  const beforeOpts = [0.5, 1, 2, 3, 6, 12].map(v => `<option value="${v}" ${n.before === v ? "selected" : ""}>${v < 1 ? "نص ساعة" : v === 1 ? "ساعة" : `${N(v)} ساعات`}</option>`).join("");
+  const beforeOpts = [0.5, 1, 2, 3, 6, 12].map(v => `<option value="${v}" ${n.before === v ? "selected" : ""}>${v < 1 ? "نصف ساعة" : v === 1 ? "ساعة" : `${N(v)} ساعات`}</option>`).join("");
   app.innerHTML = topbar("الإعدادات") + `
   <section class="card" id="notif" style="display:grid;gap:12px">
     <div class="section-title" style="margin:0"><h2>الإشعارات</h2></div>
     <div class="notif-state ${ns.cls}"><span class="st-dot"></span><span>${ns.text}</span></div>
     ${n.on && ns.cls === "on"
-      ? `<div class="row"><button class="btn" data-act="test-notif">${ICONS.bell} جرّب إشعار</button><button class="btn danger" data-act="notif-off">اقفل الإشعارات</button></div>`
+      ? `<div class="row"><button class="btn" data-act="test-notif">${ICONS.bell} إشعار تجريبي</button><button class="btn danger" data-act="notif-off">إيقاف الإشعارات</button></div>`
       : `<button class="btn primary block" data-act="notif-on">${ICONS.bell} فعّل الإشعارات</button>`}
     <div class="grid2">
-      <div class="field"><label for="n-before">فكّرني قبل الشيفت بـ</label><select class="input" id="n-before">${beforeOpts}</select></div>
-      <div class="field"><label for="n-evening-at">تذكير بالليل بشيفتات بكرة</label><input class="input" type="time" dir="ltr" id="n-evening-at" value="${n.eveningAt}" ${n.evening ? "" : "disabled"}></div>
+      <div class="field"><label for="n-before">ذكّرني قبل الشيفت بـ</label><select class="input" id="n-before">${beforeOpts}</select></div>
+      <div class="field"><label for="n-evening-at">تذكير مسائي بشيفتات الغد</label><input class="input" type="time" dir="ltr" id="n-evening-at" value="${n.eveningAt}" ${n.evening ? "" : "disabled"}></div>
     </div>
-    <label class="row" style="font-weight:600"><input type="checkbox" id="n-evening" ${n.evening ? "checked" : ""} style="width:20px;height:20px;accent-color:var(--accent)"> ابعتلي تذكير بالليل بشيفتات بكرة</label>
-    <p class="small-note">الإشعارات بتوصل والتطبيق متثبت على الشاشة الرئيسية ومفتوح أو في الخلفية. علشان التنبيه يوصلك حتى لو التطبيق مقفول خالص، ضيف الشيفتات لتقويم الموبايل، وهو هيرن قبل كل شيفت.</p>
-    <button class="btn" data-act="export-ics-now">${ICONS.cal} ضيف شيفتات الشهر ده لتقويم الموبايل</button>
+    <label class="row" style="font-weight:600"><input type="checkbox" id="n-evening" ${n.evening ? "checked" : ""} style="width:20px;height:20px;accent-color:var(--accent)"> أرسل لي تذكيرًا مسائيًا بشيفتات الغد</label>
+    <p class="small-note">تصل الإشعارات عندما يكون التطبيق مثبّتًا على الشاشة الرئيسية ومفتوحًا أو في الخلفية. ولكي يصلك التنبيه حتى لو كان التطبيق مغلقًا تمامًا، أضف الشيفتات إلى تقويم الهاتف، وسينبّهك قبل كل شيفت.</p>
+    <button class="btn" data-act="export-ics-now">${ICONS.cal} أضف شيفتات هذا الشهر إلى تقويم الهاتف</button>
   </section>
   <section class="card" style="display:grid;gap:12px">
     <h2>التطبيق</h2>
-    ${isStandalone() ? `<div class="notif-state on"><span class="st-dot"></span><span>التطبيق متثبت على الجهاز ده</span></div>` : `<button class="btn primary block" data-act="install">${ICONS.download} نزّل التطبيق على موبايلك</button>`}
-    <button class="btn block" data-act="share-app">${ICONS.share} ابعت التطبيق لحد</button>
+    ${isStandalone() ? `<div class="notif-state on"><span class="st-dot"></span><span>التطبيق مثبّت على هذا الجهاز</span></div>` : `<button class="btn primary block" data-act="install">${ICONS.download} ثبّت التطبيق على هاتفك</button>`}
+    <button class="btn block" data-act="share-app">${ICONS.share} أرسل التطبيق لشخص آخر</button>
   </section>
   ${hs}
-  <button class="btn" data-act="add-hosp" style="justify-self:start">${ICONS.plus} ضيف مستشفى</button>
+  <button class="btn" data-act="add-hosp" style="justify-self:start">${ICONS.plus} إضافة مستشفى</button>
   <section class="card" style="display:grid;gap:14px">
     <h2>الشكل</h2>
     <div class="field"><label>الوضع</label><div class="seg three" role="group" aria-label="الوضع">
@@ -976,20 +976,20 @@ function viewSettings() {
   </section>
   <section class="card" style="display:grid;gap:12px">
     <h2>نسخة احتياطية</h2>
-    <p class="small-note">بياناتك محفوظة على الموبايل ده بس. اعمل نسخة احتياطية كل فترة، أو لو هتنقل لموبايل تاني.</p>
+    <p class="small-note">بياناتك محفوظة على هذا الهاتف فقط. احفظ نسخة احتياطية من وقت لآخر، أو عند الانتقال إلى هاتف آخر.</p>
     <div class="btn-grid">
-      <button class="btn" data-act="export">نزّل ملف النسخة</button>
-      <button class="btn" data-act="copy-backup">انسخها كنص</button>
+      <button class="btn" data-act="export">تنزيل ملف النسخة</button>
+      <button class="btn" data-act="copy-backup">نسخها كنص</button>
     </div>
-    <label class="btn" for="import-file">استرجع من ملف</label>
+    <label class="btn" for="import-file">استعادة من ملف</label>
     <input type="file" id="import-file" accept="application/json,.json" hidden>
-    <details class="more"><summary>استرجع من نص</summary><div>
+    <details class="more"><summary>استعادة من نص</summary><div>
       <textarea class="input" id="import-text" dir="ltr" placeholder="{ ... }"></textarea>
-      <button class="btn" data-act="import-text">استرجع</button></div></details>
+      <button class="btn" data-act="import-text">استعادة</button></div></details>
   </section>
   <section class="card" style="display:grid;gap:12px">
-    <h2>مسح كل حاجة</h2>
-    <div class="row"><button class="btn danger" data-act="reset">امسح كل البيانات</button></div>
+    <h2>مسح كل البيانات</h2>
+    <div class="row"><button class="btn danger" data-act="reset">حذف كل البيانات</button></div>
   </section>`;
 }
 
@@ -1009,70 +1009,70 @@ function installCard() {
   if (isStandalone() || installLater()) return "";
   const d = device();
   const one = !!deferredPrompt;
-  const sub = one ? "بضغطة واحدة، ويفتح زي أي تطبيق ويبعتلك إشعارات"
-    : d.ios ? "ضيفه للشاشة الرئيسية علشان يفتح كتطبيق وتوصلك الإشعارات"
-    : "نزّله على موبايلك علشان يفتح كتطبيق وتوصلك الإشعارات";
+  const sub = one ? "بضغطة واحدة، ويعمل مثل أي تطبيق ويرسل لك الإشعارات"
+    : d.ios ? "أضفه إلى الشاشة الرئيسية ليعمل كتطبيق وتصلك الإشعارات"
+    : "ثبّته على هاتفك ليعمل كتطبيق وتصلك الإشعارات";
   return `<div class="install-card"><div class="ic-logo">${ICONS.logo}</div>
-    <div class="ic-text"><b>نزّل تطبيق جدولي</b><small>${sub}</small></div>
-    <div class="ic-actions"><button class="btn primary small" data-act="install">${one ? ICONS.download + " ثبّت" : "إزاي؟"}</button><button class="ic-later" data-act="install-later">بعدين</button></div></div>`;
+    <div class="ic-text"><b>ثبّت تطبيق جدولي</b><small>${sub}</small></div>
+    <div class="ic-actions"><button class="btn primary small" data-act="install">${one ? ICONS.download + " ثبّت" : "كيف؟"}</button><button class="ic-later" data-act="install-later">لاحقًا</button></div></div>`;
 }
 async function doInstall() {
   if (deferredPrompt) {
     const p = deferredPrompt; deferredPrompt = null;
-    try { p.prompt(); const r = await p.userChoice; if (r && r.outcome === "accepted") { toast("بيتثبت دلوقتي، هتلاقيه على الشاشة الرئيسية"); closeLayer(); } } catch (e) { openInstallGuide(); return; }
+    try { p.prompt(); const r = await p.userChoice; if (r && r.outcome === "accepted") { toast("جارٍ التثبيت، ستجده على الشاشة الرئيسية"); closeLayer(); } } catch (e) { openInstallGuide(); return; }
     render(); return;
   }
   openInstallGuide();
 }
 const kico = (name, cls) => `<span class="kico ${cls || ""}">${ICONS[name]}</span>`;
 function step(n, html) { return `<div class="step"><span class="sn">${N(n)}</span><p>${html}</p></div>`; }
-function linkBox() { return `<div class="link-box"><code>${esc(APP_URL)}</code><button class="btn small" data-act="copy-app-link">${ICONS.copy} انسخ</button></div>`; }
+function linkBox() { return `<div class="link-box"><code>${esc(APP_URL)}</code><button class="btn small" data-act="copy-app-link">${ICONS.copy} نسخ</button></div>`; }
 function openInstallGuide() {
   const d = device();
   let body = "", n = 1;
   const after = () => step(n++, `افتح <b>جدولي</b> من الشاشة الرئيسية، وفعّل الإشعارات من <b>الإعدادات</b>.`);
   if (isStandalone()) {
-    body = `<div class="banner info"><span>التطبيق متثبت عندك بالفعل ✅</span></div>`;
+    body = `<div class="banner info"><span>التطبيق مثبّت لديك بالفعل ✅</span></div>`;
   } else if (d.ios) {
     if (d.iosBrowser === "inapp") {
-      body += step(n++, `إنت فاتح اللينك من جوه تطبيق تاني. دوس على ${kico("dots")} أو ${kico("compass")} واختار <b>«فتح في Safari»</b>. أو انسخ اللينك وافتحه في Safari.`) + linkBox();
+      body += step(n++, `أنت تفتح الرابط من داخل تطبيق آخر. اضغط على ${kico("dots")} أو ${kico("compass")} واختر <b>«فتح في Safari»</b>. أو انسخ الرابط وافتحه في Safari.`) + linkBox();
     }
     if (d.iosBrowser === "chrome") {
-      body += step(n++, `دوس على زرار المشاركة ${kico("share")} فوق جنب العنوان.`);
+      body += step(n++, `اضغط على زر المشاركة ${kico("share")} في الأعلى بجانب العنوان.`);
     } else {
-      body += step(n++, `في Safari دوس على زرار المشاركة ${kico("share")} تحت في نص الشاشة. لو مش ظاهر، دوس على ${kico("dots")} جنب العنوان وبعدين <b>مشاركة</b>.`);
+      body += step(n++, `في Safari اضغط على زر المشاركة ${kico("share")} في أسفل منتصف الشاشة. وإن لم يظهر، اضغط على ${kico("dots")} بجانب العنوان ثم <b>مشاركة</b>.`);
     }
-    body += step(n++, `انزل شوية واختار ${kico("addsq")} <b>«إضافة إلى الشاشة الرئيسية»</b>.`);
-    body += step(n++, `دوس <b>«إضافة»</b> فوق في الركن.`);
+    body += step(n++, `مرّر للأسفل قليلًا واختر ${kico("addsq")} <b>«إضافة إلى الشاشة الرئيسية»</b>.`);
+    body += step(n++, `اضغط <b>«إضافة»</b> في أعلى الشاشة.`);
     body += after();
-    body += `<p class="small-note">الإشعارات على الآيفون محتاجة iOS 16.4 أو أحدث، والتطبيق مفتوح من الأيقونة.</p>`;
+    body += `<p class="small-note">تحتاج الإشعارات على الآيفون إلى iOS 16.4 أو أحدث، مع فتح التطبيق من الأيقونة.</p>`;
   } else if (d.android) {
     if (deferredPrompt) {
-      body += `<button class="btn primary block big-install" data-act="install">${ICONS.download} ثبّت التطبيق دلوقتي</button><p class="small-note" style="text-align:center">ضغطة واحدة وبعدين «تثبيت».</p>`;
+      body += `<button class="btn primary block big-install" data-act="install">${ICONS.download} ثبّت التطبيق الآن</button><p class="small-note" style="text-align:center">ضغطة واحدة ثم «تثبيت».</p>`;
     } else {
-      if (d.inApp) body += step(n++, `إنت فاتح اللينك من جوه تطبيق تاني. دوس على ${kico("kebab", "droid")} واختار <b>«فتح في Chrome»</b>، أو انسخ اللينك وافتحه في Chrome.`) + linkBox();
-      body += step(n++, `في Chrome دوس على ${kico("kebab", "droid")} فوق في الركن.`);
-      body += step(n++, `اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.`);
-      body += step(n++, `دوس <b>«تثبيت»</b>.`);
+      if (d.inApp) body += step(n++, `أنت تفتح الرابط من داخل تطبيق آخر. اضغط على ${kico("kebab", "droid")} واختر <b>«فتح في Chrome»</b>، أو انسخ الرابط وافتحه في Chrome.`) + linkBox();
+      body += step(n++, `في Chrome اضغط على ${kico("kebab", "droid")} في أعلى الشاشة.`);
+      body += step(n++, `اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.`);
+      body += step(n++, `اضغط <b>«تثبيت»</b>.`);
       body += after();
     }
   } else {
-    if (deferredPrompt) body += `<button class="btn primary block big-install" data-act="install">${ICONS.download} ثبّت التطبيق على الجهاز ده</button>`;
-    body += step(n++, `افتح اللينك ده من موبايلك (أندرويد أو آيفون):`) + linkBox();
-    body += step(n++, `على أندرويد هيظهرلك زرار <b>«ثبّت»</b>، وعلى الآيفون هيظهرلك شرح الخطوات.`);
+    if (deferredPrompt) body += `<button class="btn primary block big-install" data-act="install">${ICONS.download} ثبّت التطبيق على هذا الجهاز</button>`;
+    body += step(n++, `افتح هذا الرابط من هاتفك (أندرويد أو آيفون):`) + linkBox();
+    body += step(n++, `على أندرويد سيظهر لك زر <b>«ثبّت»</b>، وعلى الآيفون سيظهر لك شرح الخطوات.`);
   }
-  openLayer(`<div class="sheet-head"><div style="display:flex;gap:12px;align-items:center"><div class="ic-logo">${ICONS.logo}</div><div><h2>نزّل تطبيق جدولي</h2><div class="label">مجاني ومن غير متجر التطبيقات</div></div></div><button class="icon-btn" data-act="close" aria-label="اقفل">${ICONS.close}</button></div>
+  openLayer(`<div class="sheet-head"><div style="display:flex;gap:12px;align-items:center"><div class="ic-logo">${ICONS.logo}</div><div><h2>ثبّت تطبيق جدولي</h2><div class="label">مجاني ودون متجر التطبيقات</div></div></div><button class="icon-btn" data-act="close" aria-label="إغلاق">${ICONS.close}</button></div>
     <div class="steps">${body}</div>
-    <button class="btn block" data-act="share-app">${ICONS.share} ابعت التطبيق لحد</button>`);
+    <button class="btn block" data-act="share-app">${ICONS.share} أرسل التطبيق لشخص آخر</button>`);
 }
 async function shareApp() {
-  const data = { title: "جدول شيفتاتي", text: "تطبيق لتنظيم شيفتات الشغل في أكتر من مستشفى", url: APP_URL };
+  const data = { title: "جدول شيفتاتي", text: "تطبيق لتنظيم شيفتات العمل في أكثر من مستشفى", url: APP_URL };
   try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { if (e && e.name === "AbortError") return; }
-  copyText(APP_URL, "اتنسخ لينك التطبيق");
+  copyText(APP_URL, "تم نسخ رابط التطبيق");
 }
 
 /* ---------- tabs ---------- */
-const TABS = [["today", "النهارده"], ["month", "الجدول"], ["stats", "الإحصائيات"], ["settings", "الإعدادات"]];
+const TABS = [["today", "اليوم"], ["month", "الجدول"], ["stats", "الإحصائيات"], ["settings", "الإعدادات"]];
 function renderTabs() {
   $("#tabs").innerHTML = TABS.map(([v, l]) => `<a class="tab" href="#${v}" data-nav="${v}" ${UI.view === v ? 'aria-current="page"' : ""}>${ICONS[v]}<span>${l}</span></a>`).join("");
 }
@@ -1102,8 +1102,8 @@ function openLayer(html) {
 }
 function confirmBox(msg, okLabel) {
   return new Promise(res => {
-    openLayer(`<div class="sheet-head"><h2>متأكد؟</h2></div><p style="margin:0">${esc(msg)}</p>
-      <div class="btn-grid"><button class="btn danger" id="cf-ok">${esc(okLabel || "أيوه")}</button><button class="btn" id="cf-no">لأ، ارجع</button></div>`);
+    openLayer(`<div class="sheet-head"><h2>هل أنت متأكد؟</h2></div><p style="margin:0">${esc(msg)}</p>
+      <div class="btn-grid"><button class="btn danger" id="cf-ok">${esc(okLabel || "نعم")}</button><button class="btn" id="cf-no">لا، تراجع</button></div>`);
     $("#cf-ok").onclick = () => { closeLayer(); res(true); };
     $("#cf-no").onclick = () => { closeLayer(); res(false); };
   });
@@ -1113,14 +1113,14 @@ function confirmBox(msg, okLabel) {
 function openWelcome() {
   openLayer(`
     <div class="welcome-art"><div class="brand-mark">${ICONS.logo}</div></div>
-    <div style="text-align:center;display:grid;gap:4px"><h2 style="font-size:1.4rem">أهلًا بيك في جدول شيفتاتي</h2>
-    <p class="muted" style="margin:0">اكتب أسماء المستشفيات اللي بتشتغل فيها، وتقدر تغيرها بعدين من الإعدادات.</p></div>
-    ${S.hospitals.map((h, i) => `<div class="field" style="${hcStyle(h)}"><label for="w-${h.id}" style="display:flex;gap:6px;align-items:center"><span class="hc-dot"></span>المستشفى ${i === 0 ? "الأولى" : i === 1 ? "التانية" : N(i + 1)}</label>
+    <div style="text-align:center;display:grid;gap:4px"><h2 style="font-size:1.4rem">مرحبًا بك في جدول شيفتاتي</h2>
+    <p class="muted" style="margin:0">اكتب أسماء المستشفيات التي تعمل بها، ويمكنك تغييرها لاحقًا من الإعدادات.</p></div>
+    ${S.hospitals.map((h, i) => `<div class="field" style="${hcStyle(h)}"><label for="w-${h.id}" style="display:flex;gap:6px;align-items:center"><span class="hc-dot"></span>المستشفى ${i === 0 ? "الأولى" : i === 1 ? "الثانية" : N(i + 1)}</label>
       <input class="input big-input" id="w-${h.id}" data-wname="${h.id}" placeholder="${i === 0 ? "مثلًا: مستشفى الجامعة" : "مثلًا: مستشفى السلام"}" maxlength="40"></div>`).join("")}
-    <p class="small-note">الشيفتات متظبطة: النهار من ٨ ص لـ ٨ م، والليل من ٨ م لـ ٨ ص، والـ 24 من ٨ ص لـ ٨ ص.</p>
+    <p class="small-note">مواعيد الشيفتات: النهار من ٨ ص إلى ٨ م، والليل من ٨ م إلى ٨ ص، والـ 24 من ٨ ص إلى ٨ ص.</p>
     <button class="btn primary block" data-act="welcome-start">ابدأ جدولي</button>
-    ${isStandalone() ? "" : `<button class="btn block" data-act="install-guide">${ICONS.download} إزاي أنزّل التطبيق على موبايلي؟</button>`}
-    <button class="btn ghost block" data-act="welcome-sample">اتفرج على المثال الأول</button>`);
+    ${isStandalone() ? "" : `<button class="btn block" data-act="install-guide">${ICONS.download} كيف أثبّت التطبيق على هاتفي؟</button>`}
+    <button class="btn ghost block" data-act="welcome-sample">شاهد المثال أولًا</button>`);
 }
 function applyWelcomeNames() {
   document.querySelectorAll("[data-wname]").forEach(inp => { const v = inp.value.trim(); if (v) hosp(inp.dataset.wname).name = v; });
@@ -1132,21 +1132,21 @@ function openDay(k) { DS.k = k; if (!DS.h || !hosp(DS.h)) DS.h = S.hospitals[0].
 function renderDay() {
   const k = DS.k, dt = parseKey(k), es = entriesOf(k);
   const lines = es.length ? es.map((e, i) => { const h = hosp(e.h); return `<div class="entry-line hc-solid" style="${hcStyle(h)}"><span class="eico">${ICONS[e.s]}</span><div class="grow"><b>${SHIFT_NAME[e.s]} · ${esc(h.name)}</b><small>${shiftTimesLabel(h, e.s)}</small></div><button class="icon-btn" data-act="del-entry" data-i="${i}" aria-label="احذف الشيفت">${ICONS.erase}</button></div>`; }).join("")
-    : `<div class="empty-state">${S.off[k] ? "اليوم ده إجازة." : "مفيش شيفتات في اليوم ده. اختار من تحت."}</div>`;
+    : `<div class="empty-state">${S.off[k] ? "هذا اليوم إجازة." : "لا توجد شيفتات في هذا اليوم. اختر من الأسفل."}</div>`;
   const f = dayFlags(k);
-  const warn = f.overlap ? `<div class="list-item bad">في شيفتين متداخلين في الوقت. اتأكد إن ده صح.</div>` : f.chained ? `<div class="list-item warn">الشغل هنا مطبق: شيفت بيبدأ أول ما اللي قبله يخلص.</div>` : f.shortRest ? `<div class="list-item warn">الراحة بين الشيفتات أقل من ٨ ساعات.</div>` : "";
+  const warn = f.overlap ? `<div class="list-item bad">يوجد شيفتان متداخلان في الوقت. تأكد من صحة ذلك.</div>` : f.chained ? `<div class="list-item warn">العمل هنا متواصل: يبدأ الشيفت فور انتهاء الذي قبله.</div>` : f.shortRest ? `<div class="list-item warn">الراحة بين الشيفتات أقل من ٨ ساعات.</div>` : "";
   const add = S.hospitals.map(h => `<div class="pal-row" style="${hcStyle(h)}"><span class="pal-name"><span class="hc-dot"></span><span>${esc(h.name)}</span></span>
     ${SHIFT_KEYS.map(s => { const has = es.some(e => e.h === h.id && e.s === s); return `<button class="pal-btn hc-tint" aria-pressed="${has}" data-act="ds-toggle" data-h="${h.id}" data-s="${s}">${ICONS[s]} ${SHIFT_SHORT[s]}</button>`; }).join("")}</div>`).join("");
   openLayer(`
-    <div class="sheet-head"><div><div class="label">${relDays(dt) === "النهارده" || relDays(dt) === "بكرة" ? relDays(dt) + " · " : ""}${N(dt.getFullYear())}</div><h2>${fmtDayLong(dt)}</h2></div><button class="icon-btn" data-act="close" aria-label="اقفل">${ICONS.close}</button></div>
+    <div class="sheet-head"><div><div class="label">${relDays(dt) === "اليوم" || relDays(dt) === "غدًا" ? relDays(dt) + " · " : ""}${N(dt.getFullYear())}</div><h2>${fmtDayLong(dt)}</h2></div><button class="icon-btn" data-act="close" aria-label="إغلاق">${ICONS.close}</button></div>
     <div style="display:grid;gap:8px">${lines}</div>${warn}
-    <div class="addbox"><div class="label">دوس على الشيفت علشان تضيفه أو تشيله</div><div class="palette">${add}</div></div>
-    <label class="row" style="font-weight:600"><input type="checkbox" id="ds-off" ${S.off[k] ? "checked" : ""} style="width:20px;height:20px;accent-color:var(--accent)"> اليوم ده إجازة</label>
-    <div class="field"><label for="ds-note">ملاحظة</label><textarea class="input" id="ds-note" placeholder="مثلًا: بدّلت مع زميل">${esc(S.notes[k] || "")}</textarea></div>
+    <div class="addbox"><div class="label">اضغط على الشيفت لإضافته أو حذفه</div><div class="palette">${add}</div></div>
+    <label class="row" style="font-weight:600"><input type="checkbox" id="ds-off" ${S.off[k] ? "checked" : ""} style="width:20px;height:20px;accent-color:var(--accent)"> هذا اليوم إجازة</label>
+    <div class="field"><label for="ds-note">ملاحظة</label><textarea class="input" id="ds-note" placeholder="مثلًا: تبديل مع زميل">${esc(S.notes[k] || "")}</textarea></div>
     <div class="row" style="justify-content:space-between">
-      <button class="btn small ghost" data-act="ds-move" data-n="-1">${ICONS.prev} اللي قبله</button>
-      <button class="btn primary" data-act="close" style="flex:1;max-width:200px">تمام</button>
-      <button class="btn small ghost" data-act="ds-move" data-n="1">اللي بعده ${ICONS.next}</button></div>`);
+      <button class="btn small ghost" data-act="ds-move" data-n="-1">${ICONS.prev} السابق</button>
+      <button class="btn primary" data-act="close" style="flex:1;max-width:200px">تم</button>
+      <button class="btn small ghost" data-act="ds-move" data-n="1">التالي ${ICONS.next}</button></div>`);
 }
 function addEntry(k, h, s) {
   const list = S.entries[k] || (S.entries[k] = []);
@@ -1181,8 +1181,8 @@ function monthText(y, m) {
 async function copyText(text, okMsg) {
   try { await navigator.clipboard.writeText(text); toast(okMsg); }
   catch (e) {
-    openLayer(`<div class="sheet-head"><h2>انسخ النص</h2><button class="icon-btn" data-act="close" aria-label="اقفل">${ICONS.close}</button></div>
-      <p class="small-note">النسخ التلقائي مش متاح هنا. حدد النص وانسخه.</p><textarea class="input" id="copy-area" style="min-height:240px">${esc(text)}</textarea>`);
+    openLayer(`<div class="sheet-head"><h2>انسخ النص</h2><button class="icon-btn" data-act="close" aria-label="إغلاق">${ICONS.close}</button></div>
+      <p class="small-note">النسخ التلقائي غير متاح هنا. حدّد النص وانسخه.</p><textarea class="input" id="copy-area" style="min-height:240px">${esc(text)}</textarea>`);
     const a = $("#copy-area"); a.focus(); a.select();
   }
 }
@@ -1196,13 +1196,13 @@ async function shareOrDownload(blob, name, title) {
     const file = new File([blob], name, { type: blob.type });
     if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title }); return; }
   } catch (e) { if (e && e.name === "AbortError") return; }
-  downloadBlob(blob, name); toast("اتحفظ الملف");
+  downloadBlob(blob, name); toast("تم حفظ الملف");
 }
 function exportICS(y, m) {
   const { text, count } = buildICS(y, m);
-  if (!count) { toast(`مفيش شيفتات في ${MONTHS[m]}`); return; }
+  if (!count) { toast(`لا توجد شيفتات في ${MONTHS[m]}`); return; }
   shareOrDownload(new Blob([text], { type: "text/calendar" }), `shifts-${y}-${pad(m + 1)}.ics`, `شيفتات ${MONTHS[m]}`);
-  toast(`${N(count)} شيفت جاهزين. افتح الملف واختار "إضافة للتقويم"`);
+  toast(`${N(count)} شيفت جاهزة. افتح الملف واختر "إضافة إلى التقويم"`);
 }
 async function monthImage(y, m) {
   try { await document.fonts.ready; } catch (e) {}
@@ -1215,12 +1215,12 @@ async function monthImage(y, m) {
   const x = c.getContext("2d");
   const bg = "#ffffff", ink = "#0f1f1c", muted = "#5a6b67", line = "#dbe5e2";
   x.fillStyle = bg; x.fillRect(0, 0, W, H);
-  const grad = x.createLinearGradient(0, 0, W, 0); grad.addColorStop(0, "#075e54"); grad.addColorStop(1, "#14b8a6");
+  const grad = x.createLinearGradient(0, 0, W, 0); grad.addColorStop(0, "#0b2a4a"); grad.addColorStop(1, "#13b8c4");
   x.fillStyle = grad; x.fillRect(0, 0, W, 150);
   x.direction = "rtl"; x.textAlign = "right"; x.textBaseline = "alphabetic";
   const disp = '"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif', body = '"IBM Plex Sans Arabic",Tahoma,sans-serif';
   x.fillStyle = "#fff"; x.font = `700 46px ${disp}`; x.fillText(`جدول ${MONTHS[m]} ${N(y)}`, W - pad0, 78);
-  x.font = `500 26px ${body}`; x.fillText(`${N(st.workDays.size)} يوم شغل · ${N(st.hours)} ساعة`, W - pad0, 120);
+  x.font = `500 26px ${body}`; x.fillText(`${N(st.workDays.size)} يوم عمل · ${N(st.hours)} ساعة`, W - pad0, 120);
   const order = [6, 0, 1, 2, 3, 4, 5];
   x.textAlign = "center"; x.font = `700 22px ${body}`;
   order.forEach((wd, i) => { const cx = W - pad0 - i * (cw + gap) - cw / 2; x.fillStyle = wd === 5 ? "#e8505b" : muted; x.fillText(WD_SHORT[wd], cx, 186); });
@@ -1262,8 +1262,8 @@ document.addEventListener("click", async ev => {
     case "close": closeLayer(); render(); break;
     case "install": doInstall(); break;
     case "install-guide": openInstallGuide(); break;
-    case "install-later": try { localStorage.setItem("gadwal.installLater", String(Date.now())); } catch (e) {} render(); toast("تقدر تنزّله بعدين من الإعدادات"); break;
-    case "copy-app-link": copyText(APP_URL, "اتنسخ لينك التطبيق"); break;
+    case "install-later": try { localStorage.setItem("gadwal.installLater", String(Date.now())); } catch (e) {} render(); toast("يمكنك تثبيته لاحقًا من الإعدادات"); break;
+    case "copy-app-link": copyText(APP_URL, "تم نسخ رابط التطبيق"); break;
     case "share-app": shareApp(); break;
     case "cycle-theme": S.theme = { system: "light", light: "dark", dark: "system" }[S.theme]; applyTheme(); save(); render(); toast(`الوضع: ${THEME_NAME[S.theme]}`); break;
     case "set-theme": S.theme = el.dataset.t; applyTheme(); save(); render(); break;
@@ -1283,15 +1283,15 @@ document.addEventListener("click", async ev => {
     case "ds-toggle": toggleEntry(DS.k, el.dataset.h, el.dataset.s); save(); renderDay(); break;
     case "del-entry": { const l = S.entries[DS.k]; if (l) { l.splice(+el.dataset.i, 1); cleanDay(DS.k); } save(); renderDay(); break; }
     case "ds-move": DS.k = keyOfDate(addDays(parseKey(DS.k), +el.dataset.n)); renderDay(); break;
-    case "welcome-start": applyWelcomeNames(); S.entries = {}; S.off = {}; S.notes = {}; S.sample = false; S.welcomed = true; save(); closeLayer(); UI.paint.on = true; go("month"); toast("اختار المستشفى والشيفت، ودوس على أيامك"); break;
+    case "welcome-start": applyWelcomeNames(); S.entries = {}; S.off = {}; S.notes = {}; S.sample = false; S.welcomed = true; save(); closeLayer(); UI.paint.on = true; go("month"); toast("اختر المستشفى والشيفت، ثم اضغط على أيامك"); break;
     case "welcome-sample": applyWelcomeNames(); S.welcomed = true; save(); closeLayer(); render(); break;
-    case "clear-sample": S.entries = {}; S.off = {}; S.notes = {}; S.sample = false; save(); UI.paint.on = true; go("month"); toast("اختار المستشفى والشيفت، ودوس على أيامك"); break;
+    case "clear-sample": S.entries = {}; S.off = {}; S.notes = {}; S.sample = false; save(); UI.paint.on = true; go("month"); toast("اختر المستشفى والشيفت، ثم اضغط على أيامك"); break;
     case "copy-prev": {
       const py = UI.m === 0 ? UI.y - 1 : UI.y, pm = UI.m === 0 ? 11 : UI.m - 1;
       const dim = daysInMonth(UI.y, UI.m), pdim = daysInMonth(py, pm);
       let any = false; for (let d = 1; d <= pdim; d++) { const k = keyOf(py, pm, d); if (entriesOf(k).length || S.off[k]) { any = true; break; } }
-      if (!any) { toast(`مفيش جدول في ${MONTHS[pm]}`); break; }
-      if (!(await confirmBox(`هيتنسخ جدول ${MONTHS[pm]} على ${MONTHS[UI.m]} بنفس أرقام الأيام، واللي متسجل في ${MONTHS[UI.m]} هيتمسح.`, "انسخ"))) { render(); break; }
+      if (!any) { toast(`لا يوجد جدول في ${MONTHS[pm]}`); break; }
+      if (!(await confirmBox(`سيُنسخ جدول ${MONTHS[pm]} إلى ${MONTHS[UI.m]} بأرقام الأيام نفسها، وسيُحذف ما هو مسجل في ${MONTHS[UI.m]}.`, "انسخ"))) { render(); break; }
       for (let d = 1; d <= dim; d++) {
         const k = keyOf(UI.y, UI.m, d); delete S.entries[k]; delete S.off[k];
         if (d > pdim) continue;
@@ -1299,21 +1299,21 @@ document.addEventListener("click", async ev => {
         if (entriesOf(pk).length) S.entries[k] = entriesOf(pk).map(e => ({ ...e }));
         if (S.off[pk]) S.off[k] = true;
       }
-      save(); render(); toast("اتنسخ الجدول"); break;
+      save(); render(); toast("تم نسخ الجدول"); break;
     }
     case "clear-month": {
-      if (!(await confirmBox(`هيتمسح كل جدول ${MONTHS[UI.m]} ${N(UI.y)}.`, "امسح"))) { render(); break; }
+      if (!(await confirmBox(`سيُحذف جدول ${MONTHS[UI.m]} ${N(UI.y)}.`, "احذف"))) { render(); break; }
       const dim = daysInMonth(UI.y, UI.m);
       for (let d = 1; d <= dim; d++) { const k = keyOf(UI.y, UI.m, d); delete S.entries[k]; delete S.off[k]; delete S.notes[k]; }
-      save(); render(); toast("اتمسح الشهر"); break;
+      save(); render(); toast("تم مسح الشهر"); break;
     }
-    case "copy-text": copyText(monthText(UI.y, UI.m), "اتنسخ الجدول. ابعته في أي شات"); break;
-    case "save-image": { toast("بجهّز الصورة..."); const b = await monthImage(UI.y, UI.m); if (b) shareOrDownload(b, `جدول-${MONTHS[UI.m]}-${UI.y}.png`, `جدول ${MONTHS[UI.m]}`); break; }
+    case "copy-text": copyText(monthText(UI.y, UI.m), "تم نسخ الجدول. أرسله في أي محادثة"); break;
+    case "save-image": { toast("جارٍ تجهيز الصورة..."); const b = await monthImage(UI.y, UI.m); if (b) shareOrDownload(b, `جدول-${MONTHS[UI.m]}-${UI.y}.png`, `جدول ${MONTHS[UI.m]}`); break; }
     case "export-ics": exportICS(UI.y, UI.m); break;
     case "export-ics-now": exportICS(today().getFullYear(), today().getMonth()); break;
     case "notif-on": enableNotifications(); break;
-    case "notif-off": S.notify.on = false; save(); render(); toast("اتقفلت الإشعارات"); break;
-    case "test-notif": { const ok = await showNote("تجربة إشعار", "كده الإشعارات شغالة تمام 👌", "test"); toast(ok ? "اتبعت إشعار تجربة" : "الموبايل منع الإشعار"); break; }
+    case "notif-off": S.notify.on = false; save(); render(); toast("تم إيقاف الإشعارات"); break;
+    case "test-notif": { const ok = await showNote("تجربة إشعار", "الإشعارات تعمل بشكل صحيح 👌", "test"); toast(ok ? "تم إرسال إشعار تجريبي" : "منع الهاتف ظهور الإشعار"); break; }
     case "set-color": hosp(el.dataset.h).color = el.dataset.c; save(); render(); break;
     case "add-hosp": {
       const used = new Set(S.hospitals.map(h => h.color));
@@ -1323,7 +1323,7 @@ document.addEventListener("click", async ev => {
     }
     case "del-hosp": {
       const h = hosp(el.dataset.h);
-      if (!(await confirmBox(`هتتحذف "${h.name}" وكل الشيفتات بتاعتها من الجدول.`, "احذف"))) { render(); break; }
+      if (!(await confirmBox(`سيتم حذف "${h.name}" وكل شيفتاتها من الجدول.`, "احذف"))) { render(); break; }
       S.hospitals = S.hospitals.filter(x => x.id !== h.id);
       Object.keys(S.entries).forEach(k => { S.entries[k] = S.entries[k].filter(e => e.h !== h.id); cleanDay(k); });
       if (UI.paint.h === h.id) UI.paint.h = S.hospitals[0].id;
@@ -1331,11 +1331,11 @@ document.addEventListener("click", async ev => {
     }
     case "digits": S.digits = el.dataset.d; save(); render(); break;
     case "export": shareOrDownload(new Blob([JSON.stringify(S, null, 1)], { type: "application/json" }), `gadwal-backup-${keyOfDate(today())}.json`, "نسخة احتياطية"); break;
-    case "copy-backup": copyText(JSON.stringify(S), "اتنسخت النسخة الاحتياطية"); break;
+    case "copy-backup": copyText(JSON.stringify(S), "تم نسخ النسخة الاحتياطية"); break;
     case "import-text": importData($("#import-text").value); break;
     case "reset": {
-      if (!(await confirmBox("هتتمسح كل الشيفتات والإعدادات من الموبايل ده.", "امسح كله"))) { render(); break; }
-      S = defaultState(); S.welcomed = true; save(); applyTheme(); go("settings"); toast("اتمسح كل حاجة"); break;
+      if (!(await confirmBox("سيتم حذف كل الشيفتات والإعدادات من هذا الهاتف.", "احذف الكل"))) { render(); break; }
+      S = defaultState(); S.welcomed = true; save(); applyTheme(); go("settings"); toast("تم مسح كل البيانات"); break;
     }
   }
 });
@@ -1343,8 +1343,8 @@ function importData(text) {
   try {
     const o = JSON.parse(text);
     if (!o || !Array.isArray(o.hospitals)) throw new Error("bad");
-    S = normalize(o); S.sample = false; S.welcomed = true; save(); applyTheme(); render(); toast("اترجعت البيانات");
-  } catch (e) { toast("الملف ده مش نسخة احتياطية صحيحة"); }
+    S = normalize(o); S.sample = false; S.welcomed = true; save(); applyTheme(); render(); toast("تمت استعادة البيانات");
+  } catch (e) { toast("هذا الملف ليس نسخة احتياطية صحيحة"); }
 }
 document.addEventListener("change", ev => {
   const t = ev.target;
@@ -1369,7 +1369,7 @@ if (window.matchMedia) { try { matchMedia("(prefers-color-scheme: dark)").addEve
 
 /* ---------- boot ---------- */
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; if (!$("#layer").innerHTML) render(); });
-window.addEventListener("appinstalled", () => { deferredPrompt = null; toast("اتثبت التطبيق 🎉 افتحه من الشاشة الرئيسية"); render(); });
+window.addEventListener("appinstalled", () => { deferredPrompt = null; toast("تم تثبيت التطبيق 🎉 افتحه من الشاشة الرئيسية"); render(); });
 load();
 applyTheme();
 const h0 = location.hash.slice(1); if (TABS.some(t => t[0] === h0)) UI.view = h0;

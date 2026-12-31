@@ -1,5 +1,5 @@
 // Offline support + background reminders.
-const CACHE = "gadwal-v4";
+const CACHE = "gadwal-v5";
 const DATA = "gadwal-data";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png", "icons/maskable-512.png", "icons/logo.svg", "icons/favicon-32.png"];
 
