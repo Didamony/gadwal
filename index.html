@@ -342,8 +342,11 @@ details.more > div { margin-top: 12px; display: grid; gap: 12px; }
 .welcome-art { display: grid; place-items: center; padding: 8px 0 0; }
 .welcome-art .brand-mark { width: 88px; height: 88px; border-radius: 20px; }
 
-.toast { position: fixed; z-index: 60; inset-inline: 0; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center; pointer-events: none; padding-inline: 16px; }
-.toast div { background: var(--ink); color: var(--bg); border-radius: 14px; padding: 10px 16px; font-weight: 600; box-shadow: var(--shadow-lg); max-width: 100%; }
+[hidden] { display: none !important; }
+.toast { position: fixed; z-index: 60; inset-inline: 0; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center; pointer-events: none; padding-inline: 16px;
+  transition: opacity .25s ease, transform .25s ease; }
+.toast.out { opacity: 0; transform: translateY(8px); }
+.toast div { pointer-events: auto; cursor: pointer; background: var(--ink); color: var(--bg); border-radius: 14px; padding: 10px 16px; font-weight: 600; box-shadow: var(--shadow-lg); max-width: 100%; }
 .empty-state { text-align: center; padding: 14px 8px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
@@ -1092,8 +1095,10 @@ function go(v, focus) {
 let toastT;
 function toast(msg) {
   let t = $(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
-  t.innerHTML = `<div>${esc(msg)}</div>`; t.hidden = false;
-  clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2800);
+  t.innerHTML = `<div>${esc(msg)}</div>`; t.hidden = false; t.classList.remove("out");
+  const hide = () => { clearTimeout(toastT); t.classList.add("out"); toastT = setTimeout(() => { t.hidden = true; t.classList.remove("out"); }, 260); };
+  t.firstChild.onclick = hide;
+  clearTimeout(toastT); toastT = setTimeout(hide, 2800);
 }
 function closeLayer() { $("#layer").innerHTML = ""; document.body.style.overflow = ""; }
 function openLayer(html) {
